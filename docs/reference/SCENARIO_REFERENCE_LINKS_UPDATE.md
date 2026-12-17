@@ -1,13 +1,3 @@
-# Scenario Reference Update
+# Scenario reference links
 
-Add these links to `docs/reference/SCENARIO_REFERENCE.md` or to the main reference index:
-
-- [Unit traits](TRAITS.md)
-- [Unit actions](UNIT_ACTIONS.md)
-
-Important distinction:
-
-- **Scenario actions** are graph actions executed by the scenario runner, for example `SendCommand`, `EndMission`, `ShowRegularPopup`, or `HighlightZone`.
-- **Unit actions** are gameplay actions available to units, for example `MovementAction`, `AttackAction`, `Raid`, `ReconAreaAction`, or `OfficerEncourageAction`.
-
-When editing custom scenario JSON, use scenario actions inside the scenario graph. Use unit action IDs only in payloads that explicitly ask for unit actions.
+The current reference is [SCENARIO_REFERENCE.md](SCENARIO_REFERENCE.md). Unit actions and traits are separate from scenario graph actions; see [UNIT_ACTIONS.md](UNIT_ACTIONS.md), [TRAITS.md](TRAITS.md), and [PAYLOADS.md](PAYLOADS.md).

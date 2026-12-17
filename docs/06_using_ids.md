@@ -1,132 +1,39 @@
 # Using IDs in War Pawns custom content
 
-Custom scenarios use IDs to refer to maps, players, teams, nations, units, traits, and actions.
+Mod, campaign, scenario, difficulty, step, trigger, patrol and group IDs are author-defined strings. Keep them unique in their relevant scope and stable across updates. Prefer a namespace for mod/scenario/campaign IDs: `my_mod.mission_01`.
 
-This page explains which ID to use where.
+## Content IDs
 
-## Mod, scenario, and campaign IDs
+Use the exact **global string ID**, not a numeric index or visible name.
 
-Use globally unique text IDs.
+| Field | Example |
+| --- | --- |
+| nationId | "nation_britain" |
+| unitDataId | "unit_uk_cromwell" |
+| traitId | "trait_shooting_instructor" |
+| actionId | "action_movement" |
 
-Good:
+Look up IDs in [units](reference/UNITS.md), [traits](reference/TRAITS.md), [unit actions](reference/UNIT_ACTIONS.md) and [enums](reference/ENUMS.md). Unit data IDs do not depend on the owner's nation. The player's default or overridden unit pool controls regular recruitment, not scripted unit spawning.
 
-```text
-my_first_scenario
-my_first_scenario.main
-my_campaign.mission_01
-```
+## Numeric IDs
 
-Avoid:
+- playerId: integer defined in the scenario players list.
+- ownerPlayerId: the player that owns a unit.
+- teamId: integer for a side; players with the same team are allies.
+- unitId: runtime numeric ID allocated when a unit spawns. Do not confuse it with unitDataId. Prefer selectors or tracked spawn groups instead of guessing these.
 
-```text
-mission_01
-scenario
-new_mod
-```
-
-Short generic IDs can conflict with other mods.
-
-## playerId
-
-`playerId` is defined inside each scenario's `players` list.
-
-Use `playerId` when assigning starting units:
-
-```json
-"ownerPlayerId": 0
-```
-
-That means the unit belongs to the player whose `playerId` is `0`.
-
-## teamId
-
-Use `teamId` for allies/enemies and win conditions.
-
-Common setup:
-
-```text
-teamId 0 = player/allies
-teamId 1 = enemies
-teamId 2 = observers
-```
-
-For scenario logic, prefer `teamIds` when possible. They are easier to understand than individual `playerId` values.
-
-Example: win when no living enemy units remain:
+Example: match all living British Cromwells owned by player 0.
 
 ```json
 {
-  "type": "NoUnitsMatch",
-  "targets": {
-    "allUnits": true,
-    "aliveOnly": true,
-    "teamIds": [1]
-  }
+  "ownerPlayerIds": [0],
+  "unitDataIds": ["unit_uk_cromwell"],
+  "aliveOnly": true
 }
 ```
 
-## nationId
+Use string enum names for unitTypes (Infantry, Tank, etc.), not old numeric list positions. See [Enums](reference/ENUMS.md).
 
-Use `nationId` inside `players`.
+**Unit actions** are gameplay actions such as action_attack; **scenario actions** are graph actions such as SendCommand, SetFlag or ShowUnitMessagePopup. Their references are separate.
 
-Common values:
-
-```text
-0 = Germany
-1 = USSR
-2 = Britain
-3 = USA
-4 = Japan
-```
-
-## unitDataId
-
-`unitDataId` is the unit index inside that nation's unit list.
-
-Example:
-
-```json
-{
-  "ownerPlayerId": 0,
-  "unitDataId": 2
-}
-```
-
-If player `0` has `nationId` USA, `unitDataId: 2` means USA Riflemen.
-
-If player `0` has `nationId` Germany, `unitDataId: 2` means Germany Riflemen.
-
-Unit lists: [reference/UNITS.md](reference/UNITS.md)
-
-Current Germany, USA, and USSR unit lists use `unitDataId: 0-21`. At index `21`: Germany = `Pak40_G`, USA = `M1ATGun`, USSR = `Zis3`.
-
-## traitId
-
-Use `traitId` when adding, removing, or overriding unit traits.
-
-Trait list: [reference/TRAITS.md](reference/TRAITS.md)
-
-Current public trait range: `0-82`. **Note:** `traitId: 54` is still unverified after a change in `TraitsConfig` order; see the reference warning before using it.
-
-Example:
-
-```json
-"addTraitIds": [80]
-```
-
-## actionId
-
-Unit action IDs are rarely needed for beginner scenario scripting.
-
-Unit action list: [reference/UNIT_ACTIONS.md](reference/UNIT_ACTIONS.md)
-
-Current public unit action range: `0-35` (`35 = ATGunStrike`).
-
-Do not confuse unit actions with scenario actions.
-
-- Unit action: `MovementAction`, `AttackAction`, `RecruitmentAction`
-- Scenario action: `SendCommand`, `ShowRegularPopup`, `EndMission`
-
-Scenario actions are documented here:
-
-[reference/SCENARIO_REFERENCE.md](reference/SCENARIO_REFERENCE.md)
+Migrating a numeric-ID scenario? See [MIGRATION_V3.md](MIGRATION_V3.md).

@@ -1,26 +1,41 @@
 # Spawn reinforcements
 
-Use `spawn_units` to add units during a scenario.
+Add a trigger to `graph.mainObjective.triggerActions`. This moves a free US rifle company onto the requested hex at the start of player 0’s turn from round 2 onward (once). Use a unique groupId to track the batch. The free/passable fallback is based on the unit type, not hex ownership. A tracked group is registered only when the full batch spawns. ID is global; it does not depend on the owner nation. Choose coordinates valid for your map.
 
-Example action:
+Trigger:
 
 ```json
 {
-  "type": "SendCommand",
-  "commandId": "spawn_units",
-  "payload": "{"units":[{"ownerPlayerId":0,"unitDataId":2,"position":{"x":4,"y":-12,"z":8},"personnel":1.0,"experience":0}]}"
+  "id": "allied_reinforcement",
+  "trigger": "TurnStarted",
+  "conditions": [
+    {
+      "type": "CurrentPlayerIs",
+      "playerId": 0
+    },
+    {
+      "type": "RoundAtLeast",
+      "intValue": 2
+    }
+  ],
+  "actions": [
+    {
+      "type": "SendCommand",
+      "commandId": "spawn_units",
+      "payload": "{\"groupId\":\"allied_reinforcement\",\"units\":[{\"ownerPlayerId\":0,\"unitDataId\":\"unit_usa_riflemen\",\"position\":{\"x\":0,\"y\":-3,\"z\":3},\"experience\":0,\"personnel\":1,\"resourcesCost\":0}]}"
+    }
+  ],
+  "executeOnce": true
 }
 ```
 
-Important:
 
-- `ownerPlayerId` must exist in the scenario `players` list.
-- `unitDataId` depends on that player's `nationId`.
-- `position` must be valid for the selected map.
-- If the position is occupied, the game tries to find a nearby free hex.
+Check when all members of the batch are dead:
 
-References:
-
-- [../06_using_ids.md](../06_using_ids.md)
-- [../reference/UNITS.md](../reference/UNITS.md)
-- [../reference/COORDINATES.md](../reference/COORDINATES.md)
+```json
+{
+  "type": "SpawnGroupAliveAtMost",
+  "key": "allied_reinforcement",
+  "intValue": 0
+}
+```

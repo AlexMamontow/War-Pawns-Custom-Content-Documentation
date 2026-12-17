@@ -1,37 +1,44 @@
-actionId,name,type
-0,MovementAction,Movement Action
-1,AttackAction,Attack Action
-2,FillNonInfantryPersonnelAction,Fill Personnel Action
-3,FillInfantryPersonnelAction,Fill Personnel Action
-4,SniperShot,Distant Attack Action
-5,ArtilleryStrike,Distant Attack Action
-6,Raid,Raid Action
-7,NonCapturingMovementAction,Movement Action
-8,ThrowATGrenade,Throw Grenade With Response Action
-9,FortifyPositionAction,Change Detail And Trait Action
-10,ThrowGrenade,Throw Grenade With Response Action
-11,ReconRaid,Raid Action
-12,PlaceWiredFenceAction,Change Detail And Trait Action
-13,PlaceHedgehogAction,Change Detail And Trait Action
-14,PlaceLandmineAction,Change Detail And Trait Action
-15,DemolishAction,Change Detail And Trait Action
-16,DeminingAction,Change Detail And Trait Action
-17,SwapUnitsAction,Swap Units Action
-18,AirStrikeAction,Air Strike Action
-19,AdjacentMoveAction,Adjacent Move Action
-20,BoostDefenceAction,Granting Trait Action
-21,BoostAttackAction,Granting Trait Action
-22,ReconAreaAction,Recon Area Action
-23,SabotageAction,Granting Trait Action
-24,EncourageAction,Granting Trait Action
-25,ISUStrike,Distant Attack Action
-26,SabotageInfAction,Granting Trait Action
-27,GuardAllyInfAction,Granting Trait Action
-28,GuardAllyTankAction,Granting Trait Action
-29,OfficerEncourageAction,Granting Trait Action
-30,RecruitmentAction,Spawn Unit Action
-31,FillSelfPersonnelAction,Fill Personnel Action
-32,PlaceFieldCamp,Change Detail And Trait Action
-33,MovementDisruptionAction,Granting Trait Action
-34,MovementBoostAction,Granting Trait Action
-35,ATGunStrike,Distant Attack Action
+actionId,Asset name,Display name
+action_movement,MovementAction,Movement
+action_attack,AttackAction,Attack
+action_fill_non_infantry_personnel,FillNonInfantryPersonnelAction,Replenish personnel
+action_fill_infantry_personnel,FillInfantryPersonnelAction,Replenish personnel
+action_sniper_shot,SniperShot,Sniper shot
+action_artillery_strike,ArtilleryStrike,Artillery strike
+action_raid,Raid,Raid
+action_non_capturing_movement,NonCapturingMovementAction,Movement
+action_throw_at_grenade,ThrowATGrenade,Throw AT grenade
+action_fortify_position,FortifyPositionAction,Fortify position
+action_throw_grenade,ThrowGrenade,Throw grenade
+action_recon_raid,ReconRaid,Recon by combat
+action_place_wired_fence,PlaceWiredFenceAction,Place barbed wire
+action_place_hedgehog,PlaceHedgehogAction,Place hedgehogs
+action_place_landmine,PlaceLandmineAction,Place land mines
+action_demolish,DemolishAction,Demolish
+action_demining,DeminingAction,Clear mines
+action_swap_units,SwapUnitsAction,Maneuver
+action_air_strike,AirStrikeAction,Air strike
+action_adjacent_move,AdjacentMoveAction,Last push
+action_boost_defence,BoostDefenceAction,Prepare defense
+action_boost_attack,BoostAttackAction,Prepare attack
+action_recon_area,ReconAreaAction,Signal flare
+action_sabotage,SabotageAction,Sabotage
+action_encourage,EncourageAction,Encourage
+action_isu_strike,ISUStrike,Artillery strike
+action_sabotage_inf,SabotageInfAction,Sabotage
+action_guard_ally_inf,GuardAllyInfAction,Guard ally
+action_guard_ally_tank,GuardAllyTankAction,Guard ally
+action_officer_encourage,OfficerEncourageAction,Encourage
+action_recruitment,RecruitmentAction,Recruitment
+action_fill_self_personnel,FillSelfPersonnelAction,Replenish personnel
+action_place_field_camp,PlaceFieldCamp,Place field camp
+action_movement_disruption,MovementDisruptionAction,Disrupt movement
+action_movement_boost,MovementBoostAction,Organize
+action_at_gun_strike,ATGunStrike,Artillery strike
+action_fortify_position_inf,FortifyPositionInfAction,Fortify position
+action_fortify_position_heavy,PlaceFortAction,Build bunker
+action_support,SupportAction,Support
+action_movement_disruption_lite,MovementDisruptionLiteAction,Disrupt movement
+action_support_vehicle,SupportVehicleAction,Support
+action_order_attack,AttackOrderAction,Order: Attack
+action_order_defense,DefenseOrderAction,Order: Defend

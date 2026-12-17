@@ -1,18 +1,17 @@
 # Add or remove unit traits
 
-Use `modify_unit_traits` when you want to add, remove, or override traits on selected units.
+Use global trait IDs from [TRAITS.md](../reference/TRAITS.md). Traits and effects should be applied to appropriate units. Replace the full list with overrideTraits only if intentional.
 
-This example adds `EncourageGrantingTrait` to all living allied infantry.
-
-`EncourageGrantingTrait` is `traitId` 68.
+Grant allied infantry an action-granting trait:
 
 ```json
 {
   "type": "SendCommand",
   "commandId": "modify_unit_traits",
-  "payload": "{"targets":{"aliveOnly":true,"teamIds":[0],"unitTypes":["Infantry"]},"addTraitIds":[68]}"
+  "payload": "{\"targets\":{\"ownerPlayerIds\":[0],\"aliveOnly\":true,\"unitTypes\":[\"Infantry\"]},\"addTraitIds\":[\"trait_encourage_granting_trait\"]}"
 }
 ```
+
 
 Remove a trait:
 
@@ -20,21 +19,6 @@ Remove a trait:
 {
   "type": "SendCommand",
   "commandId": "modify_unit_traits",
-  "payload": "{"targets":{"aliveOnly":true,"teamIds":[1]},"removeTraitIds":[72]}"
+  "payload": "{\"targets\":{\"ownerPlayerIds\":[0],\"aliveOnly\":true,\"unitTypes\":[\"Infantry\"]},\"removeTraitIds\":[\"trait_encourage_granting_trait\"]}"
 }
 ```
-
-Useful new traits:
-
-```text
-68 = EncourageGrantingTrait
-69 = RecruitmentGrantingTrait
-70 = FieldCampGrantingTrait
-71 = MovementDisruptionGrantingTrait
-72 = MovementDisruptionDebuffTrait
-73 = MovementBoostGrantingTrait
-74 = MovementBoostTrait
-75 = MovementBoostTrait
-```
-
-Full list: [../reference/TRAITS.md](../reference/TRAITS.md)

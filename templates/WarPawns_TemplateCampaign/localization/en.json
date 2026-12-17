@@ -53,76 +53,96 @@
       "path": "The defensive sector is secure."
     },
     {
-      "key": "template.player.officer",
+      "key": "template_campaign.common.player.officer",
       "path": "Player Officer"
     },
     {
-      "key": "template.player.commanded_unit",
+      "key": "template_campaign.common.player.commanded_unit",
       "path": "Template Battalion"
     },
     {
-      "key": "template.enemy.officer",
+      "key": "template_campaign.common.enemy.officer",
       "path": "Enemy Officer"
     },
     {
-      "key": "template.enemy.commanded_unit",
+      "key": "template_campaign.common.enemy.commanded_unit",
       "path": "Enemy Battalion"
     },
     {
-      "key": "template.unit.player_officer",
+      "key": "template_campaign.common.unit.player_officer",
       "path": "Player Officer"
     },
     {
-      "key": "template.unit.enemy_officer",
+      "key": "template_campaign.common.unit.enemy_officer",
       "path": "Enemy Officer"
     },
     {
-      "key": "template.unit.reinforcement",
+      "key": "template_campaign.common.unit.reinforcement",
       "path": "Reinforcement"
     },
     {
-      "key": "template.objective.main",
+      "key": "template_campaign.common.objective.main",
       "path": "Eliminate all enemy units."
     },
     {
-      "key": "template.popup.intro.title",
+      "key": "template_campaign.common.popup.intro.title",
       "path": "Briefing"
     },
     {
-      "key": "template.popup.intro.body",
+      "key": "template_campaign.common.popup.intro.body",
       "path": "Secure the enemy position and destroy all hostile units."
     },
     {
-      "key": "template.popup.zone.title",
+      "key": "template_campaign.common.popup.zone.title",
       "path": "Position secured"
     },
     {
-      "key": "template.popup.zone.body",
+      "key": "template_campaign.common.popup.zone.body",
       "path": "Your unit entered the target zone. Additional resources received."
     },
     {
-      "key": "template.popup.reinforcements.title",
+      "key": "template_campaign.common.popup.reinforcements.title",
       "path": "Reinforcements"
     },
     {
-      "key": "template.popup.reinforcements.body",
-      "path": "A reinforcement unit has arrived. If the target hex is occupied, the game will use the nearest available hex."
+      "key": "template_campaign.common.popup.reinforcements.body",
+      "path": "A rifle company has joined your force."
     },
     {
-      "key": "template.popup.win.title",
+      "key": "template_campaign.common.popup.win.title",
       "path": "Victory"
     },
     {
-      "key": "template.popup.win.body",
+      "key": "template_campaign.common.popup.win.body",
       "path": "The enemy force has been eliminated."
     },
     {
-      "key": "template.popup.lose.title",
+      "key": "template_campaign.common.popup.lose.title",
       "path": "Defeat"
     },
     {
-      "key": "template.popup.lose.body",
+      "key": "template_campaign.common.popup.lose.body",
       "path": "Your force has been destroyed."
+    },
+    {
+      "key": "template_campaign.common.difficulty.easy",
+      "path": "Easy"
+    },
+    {
+      "key": "template_campaign.common.difficulty.normal",
+      "path": "Normal"
+    },
+    {
+      "key": "template_campaign.common.difficulty.hard",
+      "path": "Hard"
+    },
+    {
+      "key": "template_campaign.common.objective.reinforcements",
+      "path": "Secure the marked enemy position for extra resources."
+    },
+    {
+      "key": "template_campaign.common.popup.defense.body",
+      "path": "Hold your starting sector until round 5. Keep your officer alive and clear any enemy units from the marked sector."
     }
   ],
   "audio": []

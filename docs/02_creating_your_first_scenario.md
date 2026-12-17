@@ -39,7 +39,7 @@ Open `manifest.json`.
 Change:
 
 ```json
-"id": "template_scenario_mod"
+"id": "template_standalone_scenario_mod"
 ```
 
 to something unique:
@@ -57,7 +57,7 @@ Open `scenarios/template_scenario.scenario`.
 Change:
 
 ```json
-"scenarioId": "template_scenario_mod.template_scenario"
+"scenarioId": "template_standalone_scenario_mod.scenario_01"
 ```
 
 to:
@@ -119,6 +119,8 @@ Built-in map IDs: [reference/BUILT_IN_MAPS.md](reference/BUILT_IN_MAPS.md)
 
 ## 7. Change starting units
 
+The template uses scenario formatVersion 3. Each player has a required officer.rank and a string nationId. To add recruitable units, use initialRecruitableUnitsOverride with playerId; see the [format reference](MODDING.md).
+
 Starting units are usually in `initialUnits`.
 
 Example unit:
@@ -126,7 +128,7 @@ Example unit:
 ```json
 {
   "ownerPlayerId": 0,
-  "unitDataId": 2,
+  "unitDataId": "unit_usa_riflemen",
   "position": { "x": 2, "y": -12, "z": 10 },
   "personnel": 1.0,
   "experience": 0
@@ -136,7 +138,7 @@ Example unit:
 Important:
 
 - `ownerPlayerId` must exist in `players`.
-- `unitDataId` is the unit index for that player's nation.
+- `unitDataId` is a global string ID from the unit catalog.
 - `position` must be a valid cube coordinate on the selected map.
 - Cube coordinates usually follow `x + y + z = 0`.
 

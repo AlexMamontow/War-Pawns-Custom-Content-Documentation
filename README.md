@@ -45,6 +45,7 @@ Full walkthrough: [START_HERE.md](START_HERE.md)
 | Use a built-in map or custom map | [docs/05_using_maps.md](docs/05_using_maps.md) |
 | Understand IDs for units, traits, actions, teams, nations | [docs/06_using_ids.md](docs/06_using_ids.md) |
 | Publish or update on Steam Workshop | [docs/04_publishing_to_steam_workshop.md](docs/04_publishing_to_steam_workshop.md) |
+| Migrate an older scenario | [docs/MIGRATION_V3.md](docs/MIGRATION_V3.md) |
 | Fix common problems | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
 | Copy ready-made scenario logic | [docs/recipes/](docs/recipes/) |
 | Look up all technical IDs and schemas | [docs/reference/](docs/reference/) |
@@ -107,13 +108,15 @@ The `manifest.json` file tells the game what this mod is and which file should b
 - Keep `workshopId` empty for a new local mod.
 - For maps, use either a built-in `map.id` or a custom `map.path`, not both.
 - Use `payload`, not `key`, in JSON scenario actions.
+- Use scenario formatVersion 3, manifest/campaign formatVersion 1.
+- Use global string content IDs and integer player/team IDs.
 - The Scenario Room turn-time dropdown defaults to no turn timer. Dropdown item `0` means unlimited turn time.
 
-## Latest game data (October 2026)
+## Current game data (December 2026)
 
-The ID reference includes **22 units per documented faction**, traits through `82`, and unit actions through `35`. To find the new anti-tank units, open [Unit IDs](docs/reference/UNITS.md). For officer/economic traits, open [Trait IDs](docs/reference/TRAITS.md). For `ATGunStrike`, open [Unit Action IDs](docs/reference/UNIT_ACTIONS.md).
+The scenario format is now **v3** with global string IDs and mandatory per-player officer ranks. Manifest and campaign formats remain v1. The updated catalogs include 95 units (including the captured Panzer IV variant), 97 traits, and 43 unit actions across the configured nations. Great Britain is supported.
 
-For the changes and one still-unverified historical trait index, see [UPDATE_NOTES.md](UPDATE_NOTES.md).
+Explore [scenario logic](docs/reference/SCENARIO_REFERENCE.md), [advanced recipes](docs/recipes/) and the [v3 migration guide](docs/MIGRATION_V3.md). The old documents in `docs/archive` are retained for historical reference only.
 
 ## Where is the full reference?
 

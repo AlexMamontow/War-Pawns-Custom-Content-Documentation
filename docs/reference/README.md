@@ -1,34 +1,15 @@
 # Technical reference
 
-Use this section when a guide or recipe asks for a specific ID, enum value, trigger, condition, action, or payload field.
-
-If you are new, start here instead:
-
-- [../../START_HERE.md](../../START_HERE.md)
-- [../02_creating_your_first_scenario.md](../02_creating_your_first_scenario.md)
-- [../05_using_maps.md](../05_using_maps.md)
-
-## Reference pages
-
-| Page | What it contains |
+| Page | Contents |
 | --- | --- |
-| [BUILT_IN_MAPS.md](BUILT_IN_MAPS.md) | Built-in map IDs that can be used in `map.id` |
-| [COORDINATES.md](COORDINATES.md) | Cube coordinate rules and standard coordinate notes |
-| [standard_map_coordinates.csv](standard_map_coordinates.csv) | Known usable coordinates for standard maps |
-| [UNITS.md](UNITS.md) | `unitDataId` values `0-21` by nation |
-| [units.csv](units.csv) | Same unit list in CSV format (22 units per documented nation) |
-| [TRAITS.md](TRAITS.md) | `traitId` values `0-82` (index 54 unverified) |
-| [UNIT_ACTIONS.md](UNIT_ACTIONS.md) | unit `actionId` values `0-35` |
-| [ENUMS.md](ENUMS.md) | teams, nations, unit types, control types |
-| [PAYLOADS.md](PAYLOADS.md) | common `SendCommand` payload fields |
-| [SCENARIO_REFERENCE.md](SCENARIO_REFERENCE.md) | scenario triggers, conditions, actions, commands, selectors |
+| [BUILT_IN_MAPS.md](BUILT_IN_MAPS.md) | Registered default map IDs |
+| [COORDINATES.md](COORDINATES.md) | Cube coordinates and passability |
+| [standard_map_coordinates.csv](standard_map_coordinates.csv) | Standard 256 coordinate grid |
+| [UNITS.md](UNITS.md) / [CSV](units.csv) | Global unit IDs, default nation pools and scenario-only units |
+| [TRAITS.md](TRAITS.md) / [CSV](traits.csv) | Global trait IDs and catalog membership |
+| [UNIT_ACTIONS.md](UNIT_ACTIONS.md) / [CSV](unit_actions.csv) | Global unit action IDs |
+| [ENUMS.md](ENUMS.md) | Nations, ranks, formations, unit types, AI and patrol modes |
+| [PAYLOADS.md](PAYLOADS.md) | SendCommand payloads |
+| [SCENARIO_REFERENCE.md](SCENARIO_REFERENCE.md) | Current graph triggers, actions, conditions, camera, dynamic objectives |
 
-## Most common references
-
-For a first scenario, you will probably need only:
-
-- [BUILT_IN_MAPS.md](BUILT_IN_MAPS.md)
-- [UNITS.md](UNITS.md)
-- [COORDINATES.md](COORDINATES.md)
-
-Use traits and action IDs later. See also [Update notes](../../UPDATE_NOTES.md) for new entries.
+[Migration to v3](../MIGRATION_V3.md) · [Recipes](../recipes/) · [First scenario](../02_creating_your_first_scenario.md)

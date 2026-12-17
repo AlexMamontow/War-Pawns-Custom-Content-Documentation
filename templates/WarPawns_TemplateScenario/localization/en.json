@@ -9,80 +9,96 @@
       "path": "A minimal custom scenario template for War Pawns."
     },
     {
-      "key": "template.scenario.title",
+      "key": "template_standalone.scenario.title",
       "path": "Template Scenario"
     },
     {
-      "key": "template.player.officer",
+      "key": "template_standalone.player.officer",
       "path": "Player Officer"
     },
     {
-      "key": "template.player.commanded_unit",
+      "key": "template_standalone.player.commanded_unit",
       "path": "Template Battalion"
     },
     {
-      "key": "template.enemy.officer",
+      "key": "template_standalone.enemy.officer",
       "path": "Enemy Officer"
     },
     {
-      "key": "template.enemy.commanded_unit",
+      "key": "template_standalone.enemy.commanded_unit",
       "path": "Enemy Battalion"
     },
     {
-      "key": "template.unit.player_officer",
+      "key": "template_standalone.unit.player_officer",
       "path": "Player Officer"
     },
     {
-      "key": "template.unit.enemy_officer",
+      "key": "template_standalone.unit.enemy_officer",
       "path": "Enemy Officer"
     },
     {
-      "key": "template.unit.reinforcement",
+      "key": "template_standalone.unit.reinforcement",
       "path": "Reinforcement"
     },
     {
-      "key": "template.objective.main",
+      "key": "template_standalone.objective.main",
       "path": "Eliminate all enemy units."
     },
     {
-      "key": "template.popup.intro.title",
+      "key": "template_standalone.popup.intro.title",
       "path": "Briefing"
     },
     {
-      "key": "template.popup.intro.body",
+      "key": "template_standalone.popup.intro.body",
       "path": "Secure the enemy position and destroy all hostile units."
     },
     {
-      "key": "template.popup.zone.title",
+      "key": "template_standalone.popup.zone.title",
       "path": "Position secured"
     },
     {
-      "key": "template.popup.zone.body",
+      "key": "template_standalone.popup.zone.body",
       "path": "Your unit entered the target zone. Additional resources received."
     },
     {
-      "key": "template.popup.reinforcements.title",
+      "key": "template_standalone.popup.reinforcements.title",
       "path": "Reinforcements"
     },
     {
-      "key": "template.popup.reinforcements.body",
-      "path": "A reinforcement unit has arrived. If the target hex is occupied, the game will use the nearest available hex."
+      "key": "template_standalone.popup.reinforcements.body",
+      "path": "A rifle company has joined your force."
     },
     {
-      "key": "template.popup.win.title",
+      "key": "template_standalone.popup.win.title",
       "path": "Victory"
     },
     {
-      "key": "template.popup.win.body",
+      "key": "template_standalone.popup.win.body",
       "path": "The enemy force has been eliminated."
     },
     {
-      "key": "template.popup.lose.title",
+      "key": "template_standalone.popup.lose.title",
       "path": "Defeat"
     },
     {
-      "key": "template.popup.lose.body",
+      "key": "template_standalone.popup.lose.body",
       "path": "Your force has been destroyed."
+    },
+    {
+      "key": "template_standalone.difficulty.easy",
+      "path": "Easy"
+    },
+    {
+      "key": "template_standalone.difficulty.normal",
+      "path": "Normal"
+    },
+    {
+      "key": "template_standalone.difficulty.hard",
+      "path": "Hard"
+    },
+    {
+      "key": "template_standalone.objective.reinforcements",
+      "path": "Secure the marked enemy position for extra resources."
     }
   ],
   "audio": []

@@ -94,3 +94,7 @@ Use this recipe:
 [recipes/temporary_mission_completion_for_testing.md](recipes/temporary_mission_completion_for_testing.md)
 
 Remove the temporary win condition before publishing.
+
+## 7. Mission progression and difficulties
+
+Each scenario uses formatVersion 3, while campaign/manifest use 1. A mission must end with `EndMission` and payload `win` to unlock the next mission. Use [officer progression](recipes/officer_progression.md) for shared officer advancement and [difficulty levels](recipes/ai_and_difficulty.md) for selectable mission variants.

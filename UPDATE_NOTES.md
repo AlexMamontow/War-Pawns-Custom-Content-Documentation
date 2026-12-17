@@ -1,5 +1,15 @@
 # Update notes
 
+## 2026-12-17 — scenario format v3
+
+- Migrated the standalone and two-mission campaign templates to v3 and aligned their HQs on the updated Ardennes map.
+- Global nation/unit/trait/action string IDs replace numeric content indices. Added Great Britain and scenario-only unit variants. Updated Markdown and CSV catalogs from current game configuration.
+- Added difficulty options, AI modes, officer rank/formation/progression, patrol orders, detection and proximity, connected territories, casualty counters and registered spawn groups.
+- Added conditional objectives, camera focus, random dynamic zones and registered supply-drop playback. Corrected spawn fallback, recruitment and command payload examples.
+- Retained legacy documents in archive; current Markdown is authoritative.
+
+Older notes below are historical; numeric indices are no longer current.
+
 ## 2026-10-17 reference update
 
 Latest Unity configuration screenshots, with no changes to game code or sample `.scenario` files:

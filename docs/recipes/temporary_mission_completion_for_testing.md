@@ -17,7 +17,8 @@ Do not add a custom debug command. Temporarily replace the mission win condition
 ],
 "onWinActions": [
   {
-    "type": "EndMission"
+    "type": "EndMission",
+      "payload": "win"
   }
 ]
 ```
@@ -25,4 +26,3 @@ Do not add a custom debug command. Temporarily replace the mission win condition
 Start the mission, end the first turn, and check that the next campaign mission unlocks.
 
 Remove this temporary condition before publishing.
-

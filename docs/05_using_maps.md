@@ -99,3 +99,7 @@ Check these first:
 - Are starting unit positions valid for this map?
 
 More help: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+
+## Headquarters and scenario spawns
+
+Use a map team start marker and the same coordinate in the relevant player's startTile to display its HQ flag. A start marker with no assigned player does not show a nation flag in gameplay. Starting units and recruitment areas are configured independently in the scenario; changing an HQ does not move those units or change their spawn coordinates. Check terrain/detail/traits and passability after map edits.

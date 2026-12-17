@@ -54,3 +54,8 @@ Useful guides:
 - [../../docs/02_creating_your_first_scenario.md](../../docs/02_creating_your_first_scenario.md)
 - [../../docs/05_using_maps.md](../../docs/05_using_maps.md)
 - [../../docs/TROUBLESHOOTING.md](../../docs/TROUBLESHOOTING.md)
+
+
+## Current format (December 2026)
+
+The included scenario JSON uses `formatVersion: 3`, global string IDs, mandatory `officer.rank`, and three selectable difficulty levels. The manifest and campaign remain format version 1. The team HQ positions are aligned with the current Ardennes map. See [scenario reference](../../docs/reference/SCENARIO_REFERENCE.md) and [migration guide](../../docs/MIGRATION_V3.md).

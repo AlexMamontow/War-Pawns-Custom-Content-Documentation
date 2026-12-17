@@ -31,3 +31,12 @@ Do not publish a mod if:
 - the map cannot be loaded
 - enemy units fail to spawn
 - the mission immediately ends by accident
+
+## Format and runtime checks
+
+- Scenario formatVersion 3; manifest/campaign formatVersion 1.
+- All nation/unit/trait/action content IDs are strings from current catalogs.
+- Player officer rank, start tile and recruitable pool are correct.
+- Every difficulty is tested; rewards and one-shot dialogues fire once.
+- Save and reload during active patrols, grouped spawns and dynamic objectives.
+- A win uses EndMission with payload win; campaign dependencies unlock correctly.

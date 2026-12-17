@@ -1,34 +1,35 @@
 # Damage or heal units in a zone
 
-Use `update_units` with a unit target selector.
+Use selector mode with a nested patch. These are changes to the personnel fraction, not absolute soldier counts.
 
-Damage all living enemy units in a zone by 25% personnel:
-
-```json
-{
-  "type": "SendCommand",
-  "commandId": "update_units",
-  "payload": "{"targets":{"aliveOnly":true,"teamIds":[1],"zones":[{"x":4,"y":-4,"z":0}]},"personnelDelta":-0.25}"
-}
-```
-
-Heal all living allied units in a zone by 25% personnel:
+Damage enemies in the selected hex by 25 percentage points:
 
 ```json
 {
   "type": "SendCommand",
   "commandId": "update_units",
-  "payload": "{"targets":{"aliveOnly":true,"teamIds":[0],"zones":[{"x":0,"y":0,"z":0}]},"personnelDelta":0.25}"
+  "payload": "{\"targets\":{\"aliveOnly\":true,\"teamIds\":[1],\"zones\":[{\"x\":10,\"y\":-14,\"z\":4}]},\"patch\":{\"personnelDelta\":-0.25}}"
 }
 ```
 
-Kill units explicitly by setting personnel to zero:
+
+Heal allies by 25 percentage points:
 
 ```json
 {
   "type": "SendCommand",
   "commandId": "update_units",
-  "payload": "{"targets":{"unitIds":[10,11]},"personnel":0}"
+  "payload": "{\"targets\":{\"aliveOnly\":true,\"teamIds\":[0],\"zones\":[{\"x\":-1,\"y\":-2,\"z\":3}]},\"patch\":{\"personnelDelta\":0.25}}"
 }
 ```
 
+
+Set selected unit personnel to zero:
+
+```json
+{
+  "type": "SendCommand",
+  "commandId": "update_units",
+  "payload": "{\"targets\":{\"unitIds\":[10,11]},\"patch\":{\"personnel\":0}}"
+}
+```

@@ -1,34 +1,24 @@
 # Scenario recipes
 
-Recipes are copy-paste examples for common scenario logic.
+Copy examples into the corresponding action, trigger, condition or root section of a v3 scenario. Add placeholder localization keys to your localization file. Adjust coordinates, player IDs and content IDs for your own map and scenario.
 
-Use them after your template already runs in game.
+- [Win when enemies are destroyed](win_when_enemies_destroyed.md)
+- [Spawn reinforcements](spawn_reinforcements.md)
+- [Popup on entering a zone](trigger_popup_when_unit_enters_zone.md)
+- [Give or take resources](give_or_take_resources.md)
+- [Damage or heal units](damage_or_heal_units_in_zone.md)
+- [Add/remove traits](add_or_remove_unit_traits.md)
+- [Patrols and stationary garrisons](patrols.md)
+- [Allied AI and 2 vs 2 scenarios](team_scenarios.md)
+- [AI modes and difficulties](ai_and_difficulty.md)
+- [Enemy detection and clearances](enemy_detection.md)
+- [Tracked spawn groups and casualty counters](tracked_groups_and_counters.md)
+- [Random zone control and supply-drop effect](random_zone_control.md)
+- [Rescue and transfer units](transfer_units.md)
+- [Officer progression](officer_progression.md)
+- [Campaign unlocks](unlock_next_campaign_mission.md)
+- [Temporary mission completion](temporary_mission_completion_for_testing.md)
 
-## Recommended order
+JSON inside a payload string must be escaped: `"payload": "{\"amount\":5}"`.
 
-1. [win_when_enemies_destroyed.md](win_when_enemies_destroyed.md)
-2. [spawn_reinforcements.md](spawn_reinforcements.md)
-3. [trigger_popup_when_unit_enters_zone.md](trigger_popup_when_unit_enters_zone.md)
-4. [give_or_take_resources.md](give_or_take_resources.md)
-5. [damage_or_heal_units_in_zone.md](damage_or_heal_units_in_zone.md)
-6. [add_or_remove_unit_traits.md](add_or_remove_unit_traits.md)
-7. [unlock_next_campaign_mission.md](unlock_next_campaign_mission.md)
-8. [temporary_mission_completion_for_testing.md](temporary_mission_completion_for_testing.md)
-
-## Before using a recipe
-
-Check these references:
-
-- maps: [../05_using_maps.md](../05_using_maps.md)
-- IDs: [../06_using_ids.md](../06_using_ids.md)
-- scenario reference: [../reference/SCENARIO_REFERENCE.md](../reference/SCENARIO_REFERENCE.md)
-
-## Important
-
-Most recipes use `payload` strings. Because `payload` is JSON inside JSON, quotation marks inside it must be escaped.
-
-Example:
-
-```json
-"payload": "{"amount":5}"
-```
+Full reference: [Scenario scripting](../reference/SCENARIO_REFERENCE.md), [Payloads](../reference/PAYLOADS.md), [IDs](../06_using_ids.md).

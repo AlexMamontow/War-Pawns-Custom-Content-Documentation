@@ -1,123 +1,103 @@
-# Trait IDs (game config reference)
+# Trait IDs
 
-`traitId` is the **numeric index** in `TraitsConfig.Items`, not a text name. Use it in `traitIds`, `addTraitIds`, `removeTraitIds`, and officer-trait configuration when the relevant scenario field expects an ID.
+Use quoted string IDs in `traitIds`, `traitIdsOverride`, `addTraitIds`, `removeTraitIds`, and officer progression/selection lists. Not every trait is a promotion option. Temporary effects and hex traits appear in the global catalog; use them only for their intended purpose.
 
-If this is your first scenario, start with [Using IDs](../06_using_ids.md) and [Add or remove traits](../recipes/add_or_remove_unit_traits.md) before using the table below.
-
-Example: grant the `QuickLearners` trait (`traitId: 80`) to living units on team 0. In the `.scenario` file, `payload` is a JSON-encoded **string**, not a nested object:
-
-```json
-{
-  "type": "SendCommand",
-  "commandId": "modify_unit_traits",
-  "payload": "{\"targets\":{\"allUnits\":true,\"aliveOnly\":true,\"teamIds\":[0]},\"addTraitIds\":[80]}"
-}
-```
-
-**Important distinctions:**
-- Trait IDs and unit action IDs are different. Some traits *grant* a unit action, but the trait is still selected by `traitId`.
-- The unit action reference is [UNIT_ACTIONS.md](UNIT_ACTIONS.md); scenario scripting actions such as `SendCommand` belong to [SCENARIO_REFERENCE.md](SCENARIO_REFERENCE.md).
-- Current screenshots confirm the new traits `78–82` and the order of `55–77`.
-- **ID 54 needs confirmation.** It was not visible in the supplied updated screenshots. The old documentation listed `SabotageDebuffTrait` at 54, but the newer screenshots unambiguously show it at **55**. Rather than publish an incorrect ID, this one entry is marked **UNVERIFIED** until a screenshot of `TraitsConfig.Items` around index 54 is supplied. All other rows are retained from earlier reference material or confirmed screenshots.
-
-## Full ID list
-
-| traitId | Name | Type |
-| ---: | --- | --- |
-| 0 | `NoneTrait` | None Trait |
-| 1 | `LightCover` | Passive Combat Bonus Trait |
-| 2 | `FortifiedPosition` | Passive Combat Bonus Trait |
-| 3 | `WireFence` | Passive Regular Bonus Trait |
-| 4 | `Hedgehogs` | Passive Regular Bonus Trait |
-| 5 | `Landmines` | Passive Regular Bonus Trait |
-| 6 | `ArtillerySchool` | Global Regular Bonus Trait |
-| 7 | `AssaultRifles` | Passive Combat Bonus Trait |
-| 8 | `Bazooka` | Passive Combat Bonus Trait |
-| 9 | `BoltActionRifles` | Passive Combat Bonus Trait |
-| 10 | `CommandFavor` | Resource Bonus Trait |
-| 11 | `DreadedReputation` | Positional Combat Radius Trait |
-| 12 | `DrillInstructor` | Global Regular Bonus Trait |
-| 13 | `EffectiveAgainstInfantry` | Passive Combat Bonus Trait |
-| 14 | `EffectiveAgainstTanks` | Passive Combat Bonus Trait |
-| 15 | `EffectiveAgainstVehicles` | Passive Combat Bonus Trait |
-| 16 | `EffectiveAttacker` | Passive Combat Bonus Trait |
-| 17 | `EffectiveDefender` | Passive Combat Bonus Trait |
-| 18 | `EliteAssaultRifles` | Passive Combat Bonus Trait |
-| 19 | `EliteMachinegun` | Passive Combat Bonus Trait |
-| 20 | `Engineer` | Ignore Self Traits Trait |
-| 21 | `HeavyHowitzer` | Passive Combat Bonus Trait |
-| 22 | `Howitzer` | Passive Combat Bonus Trait |
-| 23 | `PersonalGuard` | Passive Regular Bonus Trait |
-| 24 | `LightMachinegun` | Passive Combat Bonus Trait |
-| 25 | `LogisticsMastery` | Improved Healing Trait |
-| 26 | `Machinegun` | Passive Combat Bonus Trait |
-| 27 | `MotivationSpeech` | Positional Combat Radius Trait |
-| 28 | `Panzershreck` | Passive Combat Bonus Trait |
-| 29 | `Raider` | Combat Bonus Trait |
-| 30 | `ReconTraining` | Global Regular Bonus Trait |
-| 31 | `SemiAutoRifles` | Passive Combat Bonus Trait |
-| 32 | `ImprovedOptics` | Global Regular Bonus Trait |
-| 33 | `ShootingInstructor` | Global Regular Bonus Trait |
-| 34 | `SniperRifle` | Passive Combat Bonus Trait |
-| 35 | `SpecialForces` | Global Regular Bonus Trait |
-| 36 | `SpecialTraining` | Passive Combat Bonus Trait |
-| 37 | `TankDestroyer` | Passive Combat Bonus Trait |
-| 38 | `SkilledCommander` | Passive Regular Bonus Trait |
-| 39 | `Flamethrower` | Ignore Opponent Combat Traits |
-| 40 | `OffensiveDoctrine` | Global Combat Bonus Trait |
-| 41 | `DefensiveDoctrine` | Global Combat Bonus Trait |
-| 42 | `Aggressive` | Positional Combat Radius Trait |
-| 43 | `Napalm` | Passive Combat Bonus Trait |
-| 44 | `SwapTrait` | Granting Action Trait |
-| 45 | `EliteInfantry` | Passive Combat Bonus Trait |
-| 46 | `AirStrikeTrait` | Granting Action Trait |
-| 47 | `AdjacentMoveTrait` | Granting Action Trait |
-| 48 | `BoostedDefence` | Passive Combat Bonus Trait |
-| 49 | `BoostedAttack` | Passive Combat Bonus Trait |
-| 50 | `LightHowitzer` | Passive Combat Bonus Trait |
-| 51 | `DefenseExpertise` | Positional Regular Radius Trait |
-| 52 | `ReconAreaTrait` | Granting Action Trait |
-| 53 | `SabotageGrantingTrait` | Granting Action Trait |
-| 54 | **Not verified — see note above** | Needs verification |
-| 55 | `SabotageDebuffTrait` | Passive Regular Bonus Trait |
-| 56 | `SuppressionFire` | Positional Combat Radius Trait |
-| 57 | `Encouraged` | Passive Combat Bonus Trait |
-| 58 | `Deadly` | Passive Combat Bonus Trait |
-| 59 | `Sturdy` | Passive Combat Bonus Trait |
-| 60 | `TankVeteran` | Passive Combat Bonus Trait |
-| 61 | `HeavyTankDestroyer` | Passive Combat Bonus Trait |
-| 62 | `Guarded` | Passive Combat Bonus Trait |
-| 63 | `SabotageInfDebuffTrait` | Passive Regular Bonus Trait |
-| 64 | `IntensiveSpecialTraining` | Passive Combat Bonus Trait |
-| 65 | `ImprovedSniperRifle` | Passive Combat Bonus Trait |
-| 66 | `EncouragedByOfficer` | Passive Regular Bonus Trait |
-| 67 | `CommanderPresence` | Positional Regular Radius Trait |
-| 68 | `ReconDisruption` | Positional Regular Radius Trait |
-| 69 | `EncourageGrantingTrait` | Granting Action Trait |
-| 70 | `RecruitmentGrantingTrait` | Granting Action Trait |
-| 71 | `FieldCampGrantingTrait` | Granting Action Trait |
-| 72 | `MovementDisruptionGrantingTrait` | Granting Action Trait |
-| 73 | `MovementDisruptionDebuffTrait` | Passive Regular Bonus Trait |
-| 74 | `MovementBoostGrantingTrait` | Granting Action Trait |
-| 75 | `MovementBoostTrait` | Passive Regular Bonus Trait |
-| 76 | `Supplies` | Positional Regular Radius Trait |
-| 77 | `LightArmor` | Passive Combat Bonus Trait |
-| 78 | `HeavyATGun` | Passive Combat Bonus Trait |
-| 79 | `ATGun` | Passive Combat Bonus Trait |
-| 80 | `QuickLearners` | Experience Multiplier Trait |
-| 81 | `Quartermaster` | Resource Per Flag Bonus Trait |
-| 82 | `ScavengerTrait` | Scavenger Trait |
-
-## Newly added traits (2026-10-17)
-
-| traitId | Trait | Category shown in Unity |
-| ---: | --- | --- |
-| 78 | `HeavyATGun` | Passive Combat Bonus Trait |
-| 79 | `ATGun` | Passive Combat Bonus Trait |
-| 80 | `QuickLearners` | Experience Multiplier Trait |
-| 81 | `Quartermaster` | Resource Per Flag Bonus Trait |
-| 82 | `ScavengerTrait` | Scavenger Trait |
-
-These names and indices are taken from the `TraitsConfig.Items` screenshot. The screenshot identifies the trait categories but **does not define exact gameplay numbers or restrictions**; check the in-game traits or game config for those values.
-
-[Download machine-readable trait list (CSV)](traits.csv)
+| traitId | Asset name | Display name | Catalog |
+| --- | --- | --- | --- |
+| trait_none | NoneTrait | None | Hex trait |
+| trait_light_cover | LightCover | Light cover | Hex trait |
+| trait_fortified_position | FortifiedPosition | Fortified position | Hex trait |
+| trait_wire_fence | WireFence | Barbed wire | Hex trait |
+| trait_hedgehogs | Hedgehogs | Hedgehogs | Hex trait |
+| trait_landmines | Landmines | Land mines | Hex trait |
+| trait_fill_personnel_granting_trait | FillPersonnelGrantingTrait | Field camp | Hex trait |
+| trait_artillery_school | ArtillerySchool | Artillery school | Officer promotion |
+| trait_assault_rifles | AssaultRifles | Assault rifles | Unit / effect |
+| trait_bazooka | Bazooka | Bazooka | Unit / effect |
+| trait_bolt_action_rifles | BoltActionRifles | Bolt-action rifles | Unit / effect |
+| trait_command_favor | CommandFavor | Command favor | Officer promotion |
+| trait_dreaded | DreadedReputation | Dreaded reputation | Officer promotion |
+| trait_drill_instructor | DrillInstructor | Drill instructor | Unit / effect |
+| trait_effective_against_infantry | EffectiveAgainstInfantry | Effective against infantry | Unit / effect |
+| trait_effective_against_tanks | EffectiveAgainstTanks | Effective against tanks | Unit / effect |
+| trait_effective_against_vehicles | EffectiveAgainstVehicles | Effective against vehicles | Unit / effect |
+| trait_effective_attacker | EffectiveAttacker | Effective attacker | Unit / effect |
+| trait_effective_defender | EffectiveDefender | Effective defender | Unit / effect |
+| trait_elite_assault_rifles | EliteAssaultRifles | Elite assault rifles | Unit / effect |
+| trait_elite_machinegun | EliteMachinegun | Elite machine gun | Unit / effect |
+| trait_engineer | Engineer | Engineer | Unit / effect |
+| trait_heavy_howitzer | HeavyHowitzer | Heavy howitzer | Unit / effect |
+| trait_howitzer | Howitzer | Howitzer | Unit / effect |
+| trait_personal_guard | PersonalGuard | Personal guard | Officer promotion |
+| trait_light_machinegun | LightMachinegun | Light machine gun | Unit / effect |
+| trait_logistics_mastery | LogisticsMastery | Logistics mastery | Officer promotion |
+| trait_machinegun | Machinegun | Machine gun | Unit / effect |
+| trait_motivation_speech | MotivationSpeech | Motivational speech | Officer promotion |
+| trait_panzerschreck | Panzershreck | Panzerschreck | Unit / effect |
+| trait_raider | Raider | Raider | Unit / effect |
+| trait_recon_training | ReconTraining | Recon training | Officer promotion |
+| trait_semi_auto_rifles | SemiAutoRifles | Semi-auto rifles | Unit / effect |
+| trait_improved_optics | ImprovedOptics | Improved optics | Officer promotion |
+| trait_shooting_instructor | ShootingInstructor | Shooting training | Officer promotion |
+| trait_sniper_rifle | SniperRifle | Sniper rifle | Unit / effect |
+| trait_special_forces | SpecialForces | Special forces | Officer promotion |
+| trait_special_training | SpecialTraining | Special training | Unit / effect |
+| trait_tank_destroyer | TankDestroyer | Tank destroyer | Unit / effect |
+| trait_skilled_commander | SkilledCommander | Skilled commander | Unit / effect |
+| trait_flamethrower | Flamethrower | Flamethrower | Unit / effect |
+| trait_offensive_doctrine | OffensiveDoctrine | Offensive doctrine | Officer promotion |
+| trait_defensive_doctrine | DefensiveDoctrine | Defensive doctrine | Officer promotion |
+| trait_aggressive | Aggressive | Aggressive | Unit / effect |
+| trait_napalm | Napalm | Napalm | Unit / effect |
+| trait_swap_trait | SwapTrait | Maneuvers | Officer promotion |
+| trait_elite_infantry | EliteInfantry | Elite | Unit / effect |
+| trait_air_strike_trait | AirStrikeTrait | Aviation support | Officer promotion |
+| trait_adjacent_move_trait | AdjacentMoveTrait | Last push | Officer promotion |
+| trait_boosted_defence | BoostedDefence | Prepared defense | Unit / effect |
+| trait_boosted_attack | BoostedAttack | Prepared attack | Unit / effect |
+| trait_light_howitzer | LightHowitzer | Howitzer | Unit / effect |
+| trait_defense_expertise | DefenseExpertise | Defense exposure | Officer promotion |
+| trait_recon_area_trait | ReconAreaTrait | Signal flare | Officer promotion |
+| trait_sabotage_granting_trait | SabotageGrantingTrait | Sabotage | Officer promotion |
+| trait_sabotage_debuff_trait | SabotageDebuffTrait | Sabotaged | Unit / effect |
+| trait_suppression_fire | SuppressionFire | Suppressive fire | Unit / effect |
+| trait_encouraged | Encouraged | Encouraged | Unit / effect |
+| trait_deadly | Deadly | Deadly | Unit / effect |
+| trait_sturdy | Sturdy | Sturdy | Unit / effect |
+| trait_tank_veteran | TankVeteran | Tank combat veteran | Unit / effect |
+| trait_heavy_tank_destroyer | HeavyTankDestroyer | Heavy tank destroyer | Unit / effect |
+| trait_guarded | Guarded | Guarded | Unit / effect |
+| trait_sabotage_inf_debuff_trait | SabotageInfDebuffTrait | Sabotaged | Unit / effect |
+| trait_intensive_special_training | IntensiveSpecialTraining | Special training | Unit / effect |
+| trait_improved_sniper_rifle | ImprovedSniperRifle | Sniper rifle | Unit / effect |
+| trait_encouraged_by_officer | EncouragedByOfficer | Encouraged | Unit / effect |
+| trait_commander_presence | CommanderPresense | Commander presence | Officer promotion |
+| trait_recon_disruption | ReconDisruption | Recon disruption | Unit / effect |
+| trait_global_recon_disruption | GlobalReconDisruption | Recon disruption | Officer promotion |
+| trait_encourage_granting_trait | EncourageGrantingTrait | Encourage | Officer promotion |
+| trait_recruitment_granting_trait | RecruitmentGrantingTrait | Recruitment | Officer promotion |
+| trait_field_camp_granting_trait | FieldCampGrantingTrait | Builder | Officer promotion |
+| trait_movement_disruption_granting_trait | MovementDisruptionGrantingTrait | Movement disruption | Officer promotion |
+| trait_movement_disruption_debuff | MovementDisruptionDebuffTrait | Movement disruption | Unit / effect |
+| trait_movement_boost_granting_trait | MovementBoostGrantingTrait | Efficiency | Officer promotion |
+| trait_movement_boost_trait | MovementBoostTrait | Efficient | Unit / effect |
+| trait_supplies | Supplies | Supplies | Unit / effect |
+| trait_light_armor | LightArmor | Light armor | Unit / effect |
+| trait_heavy_at_gun | HeavyATGun | Anti-tank gun | Unit / effect |
+| trait_at_gun | ATGun | Anti-tank gun | Unit / effect |
+| trait_quick_learners | QuickLearners | Quick learners | Officer promotion |
+| trait_quartermaster | Quartermaster | Quartermaster | Officer promotion |
+| trait_scavenger | ScavengerTrait | Spoils of war | Officer promotion |
+| trait_air_defense | AirDefense | Air defense | Officer promotion |
+| trait_destroyer | Destroyer | Destroyer | Unit / effect |
+| trait_assault | Assault | Assault | Unit / effect |
+| trait_submachineguns | Submachineguns | Submachine guns | Unit / effect |
+| trait_effective_defender_lite | EffectiveDefenderLite | Effective defender | Unit / effect |
+| trait_support | Support | Supported | Unit / effect |
+| trait_dreaded_lite | DreadedReputationLite | Dreaded reputation | Unit / effect |
+| trait_armor_cooperation | ArmorCooperation | Armor cooperation | Unit / effect |
+| trait_effective_against_vehicles_lite | EffectiveAgainstVehiclesLite | Effective against vehicles | Unit / effect |
+| trait_movement_disruption_debuff_lite | MovementDisruptionDebuffLiteTrait | Movement disruption | Unit / effect |
+| trait_support_vehicle | SupportVehicle | Supported | Unit / effect |
+| trait_piat | PIAT | PIAT | Unit / effect |
+| trait_personal_reconnaissance | Reconnaissance | Reconnaissance | Unit / effect |

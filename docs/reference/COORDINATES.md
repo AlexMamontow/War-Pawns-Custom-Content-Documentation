@@ -23,5 +23,7 @@ Practical advice:
 
 - Use coordinates from the map editor when possible.
 - When spawning units, pick a coordinate that exists on the selected map.
-- If a spawn coordinate is occupied, `spawn_units` searches for the nearest available map hex.
+- If a spawn coordinate is occupied or impassable, `spawn_units` searches for the nearest free passable map hex for the unit type, regardless of ownership. Normal recruitment has separate rules.
 - Coordinate existence does not guarantee that the terrain is tactically useful or passable for every unit type.
+
+A player HQ flag requires agreement between map start marker and player.startTile.

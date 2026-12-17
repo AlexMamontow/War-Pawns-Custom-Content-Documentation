@@ -1,5 +1,5 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 3,
   "scenarioId": "template_campaign_mod.mission_02",
   "titleKey": "template_campaign.mission_02.title",
   "map": {
@@ -11,8 +11,7 @@
     "roundLimit": 8,
     "resourcesPerImportantTilePerRound": 0,
     "passiveResourcesPerRound": 0,
-    "defaultPersonnelLoss": 0.0,
-    "initialMatchRank": 3
+    "defaultPersonnelLoss": 0.0
   },
   "localPlayerId": 0,
   "playerOfficerUnitId": 0,
@@ -28,114 +27,154 @@
     {
       "playerId": 0,
       "teamId": 0,
-      "nationId": 3,
-      "controlType": "LocalHuman",
+      "nationId": "nation_usa",
+      "controlType": "Human",
       "playerName": "Player",
-      "officerNameKey": "template.player.officer",
-      "commandedUnitNameKey": "template.player.commanded_unit",
-      "startingResources": 5,
+      "startingResources": 15,
       "startTile": {
-        "x": 0,
-        "y": 0,
-        "z": 0
+        "x": -1,
+        "y": -2,
+        "z": 3
       },
       "unitsSpawnArea": [
         {
-          "x": 0,
-          "y": 0,
-          "z": 0
+          "x": -1,
+          "y": -2,
+          "z": 3
         },
         {
-          "x": 1,
-          "y": -1,
-          "z": 0
+          "x": 0,
+          "y": -3,
+          "z": 3
         }
-      ]
+      ],
+      "aiMode": "Regular",
+      "officer": {
+        "rank": "Captain",
+        "nameKey": "template_campaign.common.player.officer"
+      },
+      "formation": {
+        "type": "Battalion",
+        "number": 1,
+        "nameKey": "template_campaign.common.player.commanded_unit"
+      },
+      "officerUnitDataId": "unit_usa_officer"
     },
     {
       "playerId": 1,
       "teamId": 1,
-      "nationId": 0,
+      "nationId": "nation_germany",
       "controlType": "AI",
       "playerName": "Enemy",
-      "officerNameKey": "template.enemy.officer",
-      "commandedUnitNameKey": "template.enemy.commanded_unit",
-      "startingResources": 5,
+      "startingResources": 10,
       "startTile": {
-        "x": 4,
-        "y": -4,
-        "z": 0
+        "x": 10,
+        "y": -14,
+        "z": 4
       },
       "unitsSpawnArea": [
         {
-          "x": 4,
-          "y": -4,
-          "z": 0
+          "x": 10,
+          "y": -14,
+          "z": 4
         },
         {
-          "x": 5,
-          "y": -5,
-          "z": 0
+          "x": 9,
+          "y": -13,
+          "z": 4
         }
-      ]
+      ],
+      "aiMode": "Regular",
+      "officer": {
+        "rank": "Captain",
+        "nameKey": "template_campaign.common.enemy.officer"
+      },
+      "formation": {
+        "type": "Battalion",
+        "number": 1,
+        "nameKey": "template_campaign.common.enemy.commanded_unit"
+      },
+      "officerUnitDataId": "unit_ger_officer"
     }
   ],
   "initialUnits": [
     {
       "ownerPlayerId": 0,
-      "unitDataId": 0,
+      "unitDataId": "unit_usa_officer",
       "position": {
-        "x": 0,
-        "y": 0,
-        "z": 0
+        "x": -1,
+        "y": -2,
+        "z": 3
       },
       "experience": 0,
       "personnel": 1.0,
-      "displayNameKey": "template.unit.player_officer"
+      "displayNameKey": "template_campaign.common.unit.player_officer"
     },
     {
       "ownerPlayerId": 1,
-      "unitDataId": 0,
+      "unitDataId": "unit_ger_officer",
       "position": {
-        "x": 4,
-        "y": -4,
-        "z": 0
+        "x": 10,
+        "y": -14,
+        "z": 4
       },
       "experience": 0,
       "personnel": 1.0,
-      "displayNameKey": "template.unit.enemy_officer"
+      "displayNameKey": "template_campaign.common.unit.enemy_officer"
     }
   ],
   "initialZones": [
     {
       "ownerTeamId": 0,
       "position": {
-        "x": 0,
-        "y": 0,
-        "z": 0
+        "x": -1,
+        "y": -2,
+        "z": 3
       }
     },
     {
       "ownerTeamId": 1,
       "position": {
-        "x": 4,
-        "y": -4,
-        "z": 0
+        "x": 10,
+        "y": -14,
+        "z": 4
+      }
+    },
+    {
+      "ownerTeamId": 0,
+      "position": {
+        "x": 0,
+        "y": -3,
+        "z": 3
+      }
+    },
+    {
+      "ownerTeamId": 1,
+      "position": {
+        "x": 9,
+        "y": -13,
+        "z": 4
       }
     }
   ],
   "initialRecruitableUnitsOverride": [
     {
-      "nationId": 3,
-      "allowAll": true,
-      "allowOfficer": true,
-      "availableUnitDataIds": []
+      "playerId": 0,
+      "allowAll": false,
+      "availableUnitDataIds": [
+        "unit_usa_riflemen",
+        "unit_usa_m4_sherman",
+        "unit_usa_medic_squad"
+      ]
     },
     {
-      "nationId": 0,
-      "allowAll": true,
-      "allowOfficer": true,
-      "availableUnitDataIds": []
+      "playerId": 1,
+      "allowAll": false,
+      "availableUnitDataIds": [
+        "unit_ger_riflemen",
+        "unit_ger_panzer_4",
+        "unit_ger_medic_squad"
+      ]
     }
   ],
   "officerPromotionTraitsOverride": [],
@@ -144,18 +183,22 @@
     "steps": [
       {
         "stepId": "main",
-        "playerObjectivesText": [
-          "template.objective.main"
-        ],
+        "playerObjectivesText": [],
         "onEnterActions": [
           {
             "type": "ShowNarrationPopup",
             "popup": {
               "pages": [
                 {
-                  "title": "template.popup.intro.title",
-                  "body": "template.popup.intro.body",
-                  "thumbnail": "images/popup_thumbnail.png"
+                  "title": "template_campaign.common.popup.intro.title",
+                  "body": "template_campaign.common.popup.defense.body",
+                  "thumbnail": "images/popup_thumbnail.png",
+                  "focusType": "Hex",
+                  "focusHex": {
+                    "x": -1,
+                    "y": -2,
+                    "z": 3
+                  }
                 }
               ]
             }
@@ -164,64 +207,21 @@
             "type": "HighlightZone",
             "relatedZones": [
               {
-                "x": 4,
-                "y": -4,
-                "z": 0
+                "x": -1,
+                "y": -2,
+                "z": 3
+              },
+              {
+                "x": 0,
+                "y": -3,
+                "z": 3
               }
-            ]
+            ],
+            "payload": "defend_sector"
           }
         ],
         "onExitActions": [],
-        "branches": [
-          {
-            "id": "enemy_zone_secured",
-            "name": "Enemy zone secured",
-            "trigger": "UnitMoved",
-            "conditions": [
-              {
-                "type": "AnyUnitMatches",
-                "targets": {
-                  "aliveOnly": true,
-                  "teamIds": [
-                    0
-                  ],
-                  "zones": [
-                    {
-                      "x": 4,
-                      "y": -4,
-                      "z": 0
-                    }
-                  ]
-                }
-              }
-            ],
-            "actions": [
-              {
-                "type": "ShowRegularPopup",
-                "popup": {
-                  "pages": [
-                    {
-                      "title": "template.popup.zone.title",
-                      "body": "template.popup.zone.body",
-                      "thumbnail": "images/popup_thumbnail.png"
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "SendCommand",
-                "commandId": "give_resources",
-                "payload": "{\"playerId\":0,\"amount\":3,\"clampToZero\":true}"
-              },
-              {
-                "type": "SetFlag",
-                "payload": "enemy_zone_secured"
-              }
-            ],
-            "nextStepId": "",
-            "executeOnce": true
-          }
-        ]
+        "branches": []
       }
     ],
     "mainObjective": {
@@ -244,16 +244,22 @@
             {
               "type": "SendCommand",
               "commandId": "spawn_units",
-              "payload": "{\"units\":[{\"ownerPlayerId\":0,\"unitDataId\":1,\"position\":{\"x\":1,\"y\":-1,\"z\":0},\"experience\":0,\"personnel\":1.0,\"displayNameKey\":\"template.unit.reinforcement\"}]}"
+              "payload": "{\"units\":[{\"ownerPlayerId\":0,\"unitDataId\":\"unit_usa_riflemen\",\"position\":{\"x\":0,\"y\":-3,\"z\":3},\"experience\":0,\"personnel\":1.0,\"displayNameKey\":\"template_campaign.common.unit.reinforcement\",\"resourcesCost\":0}]}"
             },
             {
               "type": "ShowUnitMessagePopup",
               "popup": {
                 "pages": [
                   {
-                    "title": "template.popup.reinforcements.title",
-                    "body": "template.popup.reinforcements.body",
-                    "thumbnail": "images/popup_thumbnail.png"
+                    "title": "template_campaign.common.popup.reinforcements.title",
+                    "body": "template_campaign.common.popup.reinforcements.body",
+                    "thumbnail": "images/popup_thumbnail.png",
+                    "focusType": "Hex",
+                    "focusHex": {
+                      "x": 0,
+                      "y": -3,
+                      "z": 3
+                    }
                   }
                 ]
               }
@@ -278,14 +284,14 @@
                 ],
                 "zones": [
                   {
-                    "x": 0,
-                    "y": 0,
-                    "z": 0
+                    "x": -1,
+                    "y": -2,
+                    "z": 3
                   },
                   {
-                    "x": 1,
-                    "y": -1,
-                    "z": 0
+                    "x": 0,
+                    "y": -3,
+                    "z": 3
                   }
                 ]
               }
@@ -311,14 +317,10 @@
         {
           "conditions": [
             {
-              "type": "NoUnitsMatch",
-              "targets": {
-                "allUnits": true,
-                "aliveOnly": true,
-                "teamIds": [
-                  0
-                ]
-              }
+              "type": "UnitsDead",
+              "unitIds": [
+                0
+              ]
             }
           ]
         }
@@ -330,13 +332,43 @@
           "popup": {
             "pages": [
               {
-                "title": "template.popup.lose.title",
-                "body": "template.popup.lose.body"
+                "title": "template_campaign.common.popup.lose.title",
+                "body": "template_campaign.common.popup.lose.body"
               }
             ]
           }
         }
       ]
     }
-  }
+  },
+  "defaultDifficultyId": "normal",
+  "difficultyLevels": [
+    {
+      "id": "easy",
+      "nameKey": "template_campaign.common.difficulty.easy",
+      "initialActions": [
+        {
+          "type": "SendCommand",
+          "commandId": "update_players",
+          "payload": "{\"players\":[{\"playerId\":0,\"hasResources\":true,\"resources\":25}]}"
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "nameKey": "template_campaign.common.difficulty.normal",
+      "initialActions": []
+    },
+    {
+      "id": "hard",
+      "nameKey": "template_campaign.common.difficulty.hard",
+      "initialActions": [
+        {
+          "type": "SendCommand",
+          "commandId": "update_players",
+          "payload": "{\"players\":[{\"playerId\":1,\"hasResources\":true,\"resources\":20}]}"
+        }
+      ]
+    }
+  ]
 }

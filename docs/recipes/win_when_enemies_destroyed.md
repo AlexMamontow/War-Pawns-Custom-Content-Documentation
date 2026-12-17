@@ -21,10 +21,10 @@ Put this inside `graph.mainObjective`:
 ],
 "onWinActions": [
   {
-    "type": "EndMission"
+    "type": "EndMission",
+      "payload": "win"
   }
 ]
 ```
 
 `teamIds: [1]` usually means the enemy team when the local player is on team `0`.
-

@@ -31,6 +31,9 @@ Open `Mods`, select your mod, and read the validation messages.
 Common causes:
 
 - invalid JSON syntax
+- old scenario formatVersion (must be 3; manifest/campaign remain 1)
+- numeric content IDs or missing officer.rank
+- unknown difficulty ID
 - missing `manifest.json`
 - wrong `contentType`
 - missing `entry`
@@ -104,7 +107,7 @@ Common causes:
 Check:
 
 - `ownerPlayerId` exists in `players`
-- `unitDataId` exists for that player's `nationId`
+- `unitDataId` is a registered global string ID
 - the target `position` exists on the selected map
 - the target position is not blocked in a way that prevents spawning
 
@@ -183,7 +186,7 @@ When editing `payload`, remember that it is a JSON string inside JSON, so intern
 Example:
 
 ```json
-"payload": "{"amount":5}"
+"payload": "{\"amount\":5}"
 ```
 
 ## Steam Workshop upload is blocked
@@ -193,3 +196,15 @@ Invalid mods should not be published.
 Check the mod in the `Mods` screen first. It should be `Valid` before publishing.
 
 Warnings can be acceptable, but validation errors should be fixed before upload.
+
+## A headquarters flag is missing
+
+The map must have a team start marker at the exact player.startTile coordinate. Unassigned markers do not show a nation flag in gameplay.
+
+## A tracked wave or temporary objective is stuck
+
+Verify the unique group ID is registered, the entire batch can spawn on passable hexes, and the objective hide conditions match actual survival/ownership. For a random zone, check DynamicZoneExists and clear its highlight before ClearDynamicZone.
+
+## Old mods fail after an update
+
+See [migration to v3](MIGRATION_V3.md). Test new matches and saves made under the current definitions.

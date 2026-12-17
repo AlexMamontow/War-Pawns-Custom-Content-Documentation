@@ -1,39 +1,53 @@
 # Enums and common IDs
 
-## Teams
-
-| teamId | Meaning |
-| --- | --- |
-| 0 | Team A / player side by convention |
-| 1 | Team B / enemy side by convention |
-| 2 | Observer |
+Content IDs are **strings**; enum values may support numeric representations, but use names for graph/player fields whenever possible. Case-sensitive content ID matching: copy the exact ID.
 
 ## Nations
 
 | nationId | Nation |
 | --- | --- |
-| 0 | Germany |
-| 1 | USSR |
-| 2 | Britain |
-| 3 | USA |
-| 4 | Japan |
+| nation_germany | Germany |
+| nation_ussr | USSR |
+| nation_britain | Great Britain |
+| nation_usa | USA |
+
+Teams and players use integer IDs. Team 0 and team 1 conventionally are opposing sides. Give allies the same team ID and distinct player IDs. `localPlayerId` picks the human player. `controlType`: `Human`, `AI` (numeric 0, 1). In nested command payloads that use C# enums, use numeric values.
+
+## Officer and formation
+
+Required `officer.rank` in each player: Sergeant (0), Lieutenant (1), Captain (2), Major (3), Colonel (4), General (5). `officer.nameKey` is a localization key; `officer.name` is a literal name; omit both for an automatically selected name. Formation types: Battalion (0), Regiment (1), Division (2). `formation.number` is nonnegative; use `nameKey` or literal `name` if desired.
+
+## AI modes
+
+| aiMode | Behavior |
+| --- | --- |
+| Regular | Balanced combat, movement and objectives. |
+| Passive | Low initiative; may engage when appropriate, but does not conduct normal offensive operations. |
+| Reactive | Reacts to hostile activity and prioritizes responding to threats. |
+| Defensive | Emphasizes holding and preserving positions. |
+| Offensive | Emphasizes pressure, advances and attacks. |
+
+The initial player field and `update_players` accept these named modes. Avoid legacy Simple and EndTurnOnly. Patrol orders can independently constrain an AI unit in any mode.
 
 ## Unit types
 
-Use string names in `unitTypes` selectors when possible. Use `unitTypeIds` only if you specifically want numeric enum values.
+These are bit flags, **not** old 0-based list indices. Prefer `unitTypes: ["Infantry"]`.
 
-| unitTypeId | UnitType name |
+| unitTypeId | UnitType |
 | --- | --- |
-| 0 | Officer |
-| 1 | Infantry |
-| 2 | Tank |
-| 3 | SpecialInfantry |
-| 4 | Vehicle |
-| 5 | Artillery |
-| 6 | SpecialVehicle |
-| 7 | SelfPropelledArtillery |
-| 8 | SupportInfantry |
+| 1 | Officer |
+| 2 | Infantry |
+| 4 | Tank |
+| 8 | SpecialInfantry |
+| 16 | Vehicle |
+| 32 | Artillery |
+| 64 | SpecialVehicle |
+| 128 | SelfPropelledArtillery |
+| 256 | SupportInfantry |
 
-## Player IDs
+## Patrol and camera modes
 
-`playerId` comes from the scenario `players` array. For scenario logic, prefer `teamIds` where possible because they are usually more stable for ally/enemy logic.
+- routeMode: Loop, PingPong, Once.
+- patrolBehavior: Strict (movement restriction without combat), CombatEnabled (combat/actions allowed under the patrol order).
+- focusType: None, Hex, Unit.
+- For all other trigger, condition and action enums, refer to [SCENARIO_REFERENCE.md](SCENARIO_REFERENCE.md).
