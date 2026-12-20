@@ -1,6 +1,6 @@
 # Trigger a popup when a unit enters a zone
 
-Use `UnitMoved` plus `AnyUnitMatches`.
+After a movement event, this branch checks whether any living unit on team 0 is in the zone. It can also trigger if a unit was already there when another unit moved. Choose a zone that starts empty and set `executeOnce` to true for a one-time message.
 
 Add this branch to a scenario step:
 
@@ -44,4 +44,3 @@ Add this branch to a scenario step:
 ```
 
 Add the text keys to `localization/en.json`.
-

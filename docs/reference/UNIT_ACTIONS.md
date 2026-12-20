@@ -13,7 +13,7 @@ Use quoted string IDs in unit `actionIds` when overriding the available actions.
 | action_raid | Raid | Raid |
 | action_non_capturing_movement | NonCapturingMovementAction | Movement |
 | action_throw_at_grenade | ThrowATGrenade | Throw AT grenade |
-| action_fortify_position | FortifyPositionAction | Fortify position |
+| action_fortify_position | FortifyPositionAction | Place sandbags |
 | action_throw_grenade | ThrowGrenade | Throw grenade |
 | action_recon_raid | ReconRaid | Recon by combat |
 | action_place_wired_fence | PlaceWiredFenceAction | Place barbed wire |
@@ -40,10 +40,10 @@ Use quoted string IDs in unit `actionIds` when overriding the available actions.
 | action_movement_disruption | MovementDisruptionAction | Disrupt movement |
 | action_movement_boost | MovementBoostAction | Organize |
 | action_at_gun_strike | ATGunStrike | Artillery strike |
-| action_fortify_position_inf | FortifyPositionInfAction | Fortify position |
+| action_fortify_position_inf | FortifyPositionInfAction | Place sandbags |
 | action_fortify_position_heavy | PlaceFortAction | Build bunker |
 | action_support | SupportAction | Support |
 | action_movement_disruption_lite | MovementDisruptionLiteAction | Disrupt movement |
 | action_support_vehicle | SupportVehicleAction | Support |
-| action_order_attack | AttackOrderAction | Order: Attack |
-| action_order_defense | DefenseOrderAction | Order: Defend |
+| action_order_attack | AttackOrderAction | Order: attack |
+| action_order_defense | DefenseOrderAction | Order: defend |

@@ -22,7 +22,7 @@
     },
     {
       "key": "template_campaign.mission_01.description",
-      "path": "Clear the enemy position and complete the first campaign mission."
+      "path": "Destroy all enemy units while keeping your officer alive."
     },
     {
       "key": "template_campaign.mission_02.title",
@@ -90,7 +90,7 @@
     },
     {
       "key": "template_campaign.common.popup.intro.body",
-      "path": "Secure the enemy position and destroy all hostile units."
+      "path": "Destroy all enemy units and keep your officer alive. Move a unit into the marked position to earn 3 extra resources."
     },
     {
       "key": "template_campaign.common.popup.zone.title",
@@ -98,7 +98,7 @@
     },
     {
       "key": "template_campaign.common.popup.zone.body",
-      "path": "Your unit entered the target zone. Additional resources received."
+      "path": "You secured the marked position and gained 3 resources."
     },
     {
       "key": "template_campaign.common.popup.reinforcements.title",
@@ -122,7 +122,7 @@
     },
     {
       "key": "template_campaign.common.popup.lose.body",
-      "path": "Your force has been destroyed."
+      "path": "Your officer has been killed."
     },
     {
       "key": "template_campaign.common.difficulty.easy",
@@ -138,7 +138,7 @@
     },
     {
       "key": "template_campaign.common.objective.reinforcements",
-      "path": "Secure the marked enemy position for extra resources."
+      "path": "Optional: Enter the marked position for 3 extra resources."
     },
     {
       "key": "template_campaign.common.popup.defense.body",

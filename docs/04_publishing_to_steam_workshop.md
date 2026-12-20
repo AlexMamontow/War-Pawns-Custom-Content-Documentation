@@ -1,74 +1,20 @@
-# Publishing to Steam Workshop
+# Publish or update a Steam Workshop item
 
-Use this after your mod works locally.
+## Test the local copy
 
-## Before publishing
+Open **Workshop → Mods → Open folder** to find the editable files. Edit your own local copy. Steam can replace changes made directly in a subscribed item when it updates.
 
-Open War Pawns and check:
+Reopen **Workshop → Mods** and select your mod. Review any warnings and fix validation errors. Then launch a new game from **Workshop → Scenarios** or **Workshop → Campaigns**. These lists include local and subscribed content. Check the [publishing checklist](PUBLISHING_CHECKLIST.md) before sharing.
 
-```text
-Mods -> select your mod
-```
+## Publish a new item
 
-The mod should show:
+1. Give the mod unique IDs. Check its title, author, description and preview.
+2. In `manifest.json`, leave `workshopId` empty for the first upload.
+3. Select the local copy in **Workshop → Mods** and press **Publish**.
+4. After a successful upload, back up the local folder. Its manifest now contains the Workshop item ID.
 
-```text
-Status: Valid
-```
+## Update the same item
 
-Then launch it from:
+Edit the local files, test again and keep the existing `workshopId`. Verify that it belongs to your item before pressing **Update**. Keep campaign and mission IDs stable so existing progress still refers to the same missions.
 
-```text
-Singleplayer -> Custom Scenarios
-```
-
-or:
-
-```text
-Singleplayer -> Custom Campaigns
-```
-
-Do not publish a mod if the Play button is disabled.
-
-Checklist: [PUBLISHING_CHECKLIST.md](PUBLISHING_CHECKLIST.md)
-
-## First publish
-
-For a new local mod, `workshopId` in `manifest.json` should be empty or missing.
-
-Example:
-
-```json
-"workshopId": ""
-```
-
-Open the `Mods` screen, select the mod, and press `Publish`.
-
-After successful publishing, the game writes the Steam Workshop item ID into `manifest.json`.
-
-## Updating an existing Workshop item
-
-If `workshopId` exists, the `Update` button is used instead of `Publish`.
-
-Example:
-
-```json
-"workshopId": "1234567890"
-```
-
-Make sure this ID belongs to the Workshop item you want to update.
-
-## Validation errors
-
-Invalid mods should not be published.
-
-Fix validation errors first, then publish again.
-
-Common blockers:
-
-- wrong map reference
-- missing entry file
-- invalid JSON syntax
-- scenario ID mismatch
-- campaign mission path mismatch
-- missing scenario graph
+If you copied another project to start a separate mod, clear the copied Workshop ID before publishing. [Troubleshooting](TROUBLESHOOTING.md)

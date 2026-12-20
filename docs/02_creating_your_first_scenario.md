@@ -1,183 +1,57 @@
-# Creating your first standalone scenario
+# Turn the sample into your own scenario
 
-Start from `templates/WarPawns_TemplateScenario`.
+[Play the sample first](../START_HERE.md). This walkthrough uses the standalone template. For linked missions, use the [campaign guide](03_creating_your_first_campaign.md).
 
-The safest workflow is:
+## 1. Give your copy a unique identity
 
-```text
-copy template -> run it unchanged -> edit one thing -> run again
-```
+Copy the original `WarPawns_TemplateScenario` folder into your local Mods folder as `RiverWatch`. Before reopening the game, use **Replace in files** on this copy only. Include `.json` and `.scenario` files.
 
-## 1. Copy and rename the template folder
+| Find | Replace with |
+| --- | --- |
+| `template_standalone_scenario_mod` | `river_watch_mod` |
+| `template_standalone.` | `river_watch.` |
 
-Copy:
+The first replacement updates the mod ID, scenario ID and manifest text keys. The second gives your mission text its own keys. Check that `scenarioId` is now `river_watch_mod.scenario_01` in both the manifest and the scenario. Keep `entry` unchanged unless you rename the scenario file. Set your author name and leave `workshopId` empty for a new item.
 
-```text
-templates/WarPawns_TemplateScenario
-```
+## 2. Change what players see
 
-to:
+In `localization/en.json`, edit the existing `path` values. Keep the keys matched to the files that use them.
 
-```text
-Documents/War Pawns/Mods/MyFirstScenario
-```
+| Key after renaming | Example text |
+| --- | --- |
+| `river_watch_mod.title` | River Watch |
+| `river_watch_mod.description` | A short battle on the Ardennes map. |
+| `river_watch.scenario.title` | River Watch |
 
-## 2. Open the main files
+Check **Workshop → Mods**, then start the mission from **Workshop → Scenarios**.
 
-You will edit these files most often:
+## 3. Add a starting unit
 
-```text
-MyFirstScenario/manifest.json
-MyFirstScenario/scenarios/template_scenario.scenario
-MyFirstScenario/localization/en.json
-```
-
-## 3. Rename the mod ID
-
-Open `manifest.json`.
-
-Change:
-
-```json
-"id": "template_standalone_scenario_mod"
-```
-
-to something unique:
-
-```json
-"id": "my_first_scenario"
-```
-
-Use lowercase letters, numbers, and underscores. Do not use spaces.
-
-## 4. Rename the scenario ID
-
-Open `scenarios/template_scenario.scenario`.
-
-Change:
-
-```json
-"scenarioId": "template_standalone_scenario_mod.scenario_01"
-```
-
-to:
-
-```json
-"scenarioId": "my_first_scenario.main"
-```
-
-Then return to `manifest.json` and make sure `scenarioId` matches:
-
-```json
-"scenarioId": "my_first_scenario.main"
-```
-
-If these two IDs do not match, the mod can become invalid.
-
-## 5. Change the visible title and description
-
-Open `localization/en.json`.
-
-Change the text values for your title and description keys.
-
-The visible title comes from `titleKey` in `manifest.json`.
-
-Example:
-
-```json
-{
-  "key": "my_first_scenario.title",
-  "path": "My First Scenario"
-}
-```
-
-## 6. Choose a map
-
-Every scenario needs a map.
-
-For a first scenario, use a built-in map ID:
-
-```json
-"map": {
-  "id": "afccd13f3a754d49aa010c63dc297084"
-}
-```
-
-This is the Ardennes map.
-
-Do not invent map IDs. If you use your own `.map` file, use `path` instead:
-
-```json
-"map": {
-  "path": "maps/my_map.map"
-}
-```
-
-Full map guide: [05_using_maps.md](05_using_maps.md)
-
-Built-in map IDs: [reference/BUILT_IN_MAPS.md](reference/BUILT_IN_MAPS.md)
-
-## 7. Change starting units
-
-The template uses scenario formatVersion 3. Each player has a required officer.rank and a string nationId. To add recruitable units, use initialRecruitableUnitsOverride with playerId; see the [format reference](MODDING.md).
-
-Starting units are usually in `initialUnits`.
-
-Example unit:
+In `scenarios/template_scenario.scenario`, find `initialUnits`. Keep both officers in their original order. Put a comma after the second officer’s closing brace and append this object before the closing `]`.
 
 ```json
 {
   "ownerPlayerId": 0,
-  "unitDataId": "unit_usa_riflemen",
-  "position": { "x": 2, "y": -12, "z": 10 },
+  "unitDataId": "unit_usa_engineers",
+  "position": { "x": 0, "y": -3, "z": 3 },
   "personnel": 1.0,
   "experience": 0
 }
 ```
 
-Important:
+This places engineers on your second deployment hex. Move them off it before round 2 if you want the rifle company to arrive there. Adding a starting unit does not unlock recruitment. To recruit engineers too, add `"unit_usa_engineers"` to player 0’s `availableUnitDataIds` in `initialRecruitableUnitsOverride`.
 
-- `ownerPlayerId` must exist in `players`.
-- `unitDataId` is a global string ID from the unit catalog.
-- `position` must be a valid cube coordinate on the selected map.
-- Cube coordinates usually follow `x + y + z = 0`.
+## 4. Find the rule you want to change
 
-Useful references:
+| In the scenario file | What it controls |
+| --- | --- |
+| `players` | Starting resources, teams, officers and deployment areas |
+| `difficultyLevels[].initialActions` | Changes applied when a difficulty is selected |
+| `graph.steps[].branches` | The one-time reward for entering the marked zone |
+| `graph.mainObjective.triggerActions` | The round 2 reinforcement |
+| `graph.mainObjective.winConditionGroups` | What actually wins the mission |
+| `graph.mainObjective.playerObjectivesText` | What players read in the journal |
 
-- Units: [reference/UNITS.md](reference/UNITS.md)
-- Coordinates: [reference/COORDINATES.md](reference/COORDINATES.md)
-- Standard coordinates CSV: [reference/standard_map_coordinates.csv](reference/standard_map_coordinates.csv)
+Changing journal text alone leaves the victory rules unchanged. When changing a rule, update the corresponding briefing and journal text too. Test each change in a new game.
 
-## 8. Test in game
-
-Open War Pawns:
-
-```text
-Mods -> select your mod
-```
-
-Expected:
-
-```text
-Status: Valid
-```
-
-Then open:
-
-```text
-Singleplayer -> Custom Scenarios
-```
-
-If `Play` is disabled, open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
-
-## 9. Make only one change at a time
-
-Recommended first edits:
-
-1. Change title and description.
-2. Move one enemy unit to another valid coordinate.
-3. Change player starting resources.
-4. Change the win condition.
-5. Add a popup.
-
-Use [recipes](recipes/) for copy-paste examples.
+[Choose a map](05_using_maps.md) · [Find a unit ID](reference/UNITS.md) · [Add an event](recipes/) · [Troubleshooting](TROUBLESHOOTING.md)

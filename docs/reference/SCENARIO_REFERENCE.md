@@ -127,7 +127,7 @@ All show conditions must be true. A nonempty hide list hides the objective when 
 | unitTypeIds | int[] | Numeric bit-flag UnitType values; prefer names. |
 | hexes / zones | vector[] | Exact occupied coordinates; not radius/area. |
 
-Filters combine AND across populated fields and OR within a list. `aliveOnly` alone is not a selector. For all living units, set `allUnits: true`.
+A unit must match every populated filter and any one value within each list. When filtering by runtime `unitIds`, leave `allUnits` false. Setting it to true bypasses the `unitIds` check while other filters still apply. `aliveOnly` alone is not a selector. For all living units, set `allUnits: true`.
 
 ## Commands
 

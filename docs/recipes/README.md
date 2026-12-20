@@ -19,6 +19,13 @@ Copy examples into the corresponding action, trigger, condition or root section 
 - [Campaign unlocks](unlock_next_campaign_mission.md)
 - [Temporary mission completion](temporary_mission_completion_for_testing.md)
 
-JSON inside a payload string must be escaped: `"payload": "{\"amount\":5}"`.
+## Where does an example go?
+
+- A trigger with `conditions` and `actions` goes in `graph.mainObjective.triggerActions` for mission-wide events. A step-specific branch goes in that step’s `branches`.
+- An action such as `SendCommand` goes inside an actions array. A condition such as `RoundAtLeast` goes inside a conditions array.
+- For a root property such as `difficultyLevels`, replace the existing property. Do not add a second key with the same name.
+- Use unique IDs for new triggers. When copying a recipe into the sample, check whether the sample already rewards the same event.
+
+For commands that take JSON, `payload` is a string. For example, the data `{"playerId":0,"amount":5}` becomes `"payload": "{\"playerId\":0,\"amount\":5}"` inside a `give_resources` action. [Complete example](give_or_take_resources.md)
 
 Full reference: [Scenario scripting](../reference/SCENARIO_REFERENCE.md), [Payloads](../reference/PAYLOADS.md), [IDs](../06_using_ids.md).

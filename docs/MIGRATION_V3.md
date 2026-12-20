@@ -2,7 +2,20 @@
 
 A scenario authored for the old numeric-ID format will not load unchanged in the new version. Make a backup before editing. **Only .scenario uses formatVersion 3; manifest.json and .campaign remain 1.** Keep the original mod ID, scenario IDs, campaign ID and Workshop ID when updating an existing published item.
 
-## Required changes
+## Already using v3?
+
+Keep your current format versions. Search your mod folder for `trait_air_defense` and replace it with `trait_loose_formation`. Check officer choices, fallback traits, unit overrides and trait changes inside command payloads. If both IDs are in the same list, keep a single copy of the new ID. Loading an old save does not rewrite your mod files.
+
+| Current ID | What changed |
+| --- | --- |
+| `trait_loose_formation` | Loose formation grants your units +2 Power when defending against artillery. |
+| `trait_armor_cooperation` | Same ID. Allied tanks within one hex gain +1 Power when attacking. |
+| `action_fortify_position`, `action_fortify_position_inf` | Both are displayed as **Place sandbags**. Keep the original action IDs. |
+| `action_order_attack`, `action_order_defense` | The labels are **Order: attack** and **Order: defend**. The IDs are unchanged. |
+
+Reopen **Workshop → Mods**, check validation and start a new game to test your changes. For an existing Workshop item, keep its `workshopId`.
+
+## Required changes for older scenario formats
 
 | Old scenario format | Current format |
 | --- | --- |

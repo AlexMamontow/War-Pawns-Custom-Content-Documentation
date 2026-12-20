@@ -1,127 +1,30 @@
-# Start here: run your first custom scenario
+# Run your first scenario
 
-This guide shows how to run a working scenario template without editing anything.
+## 1. Install the sample
 
-Do this first. After the template works in game, change one thing at a time.
+Extract the repository ZIP. In War Pawns, choose **Workshop → Mods → Open folder**. Copy [WarPawns_TemplateScenario](templates/WarPawns_TemplateScenario/) from the extracted `templates` directory into that folder. Keep the images and localization files with the scenario.
 
-## What you need
-
-- War Pawns installed
-- A text editor such as VS Code, Notepad++, or any JSON-friendly editor
-- This repository downloaded as ZIP
-
-You do not need Unity.
-
-## 1. Download the repository
-
-On GitHub, click:
-
-```text
-Code -> Download ZIP
-```
-
-Unzip the downloaded archive somewhere easy to find.
-
-## 2. Open the War Pawns Mods folder
-
-The local mods folder is:
-
-```text
-Documents/War Pawns/Mods/
-```
-
-If the folder does not exist, launch War Pawns once, open `Mods`, and press `Open Folder`.
-
-## 3. Copy the scenario template
-
-Copy this folder from the repository:
-
-```text
-templates/WarPawns_TemplateScenario
-```
-
-Paste it into:
-
-```text
-Documents/War Pawns/Mods/
-```
-
-The final path must be:
+On Windows, you should see a path like this.
 
 ```text
 Documents/War Pawns/Mods/WarPawns_TemplateScenario/manifest.json
 ```
 
-## 4. Check for the most common mistake
+If there is another folder between `WarPawns_TemplateScenario` and `manifest.json`, move the inner mod folder up one level. [Campaign installation](docs/01_installing_a_template.md)
 
-Correct:
+## 2. Play on Normal
 
-```text
-Documents/War Pawns/Mods/WarPawns_TemplateScenario/manifest.json
-```
+Reopen **Workshop → Mods**, select **Template Standalone Scenario** and check the validation messages. If it is **Valid**, open **Workshop → Scenarios**, select the template and press **Play**. Choose **Normal** in the Scenario Room.
 
-Wrong:
+- You start with 15 resources. Keep your officer alive.
+- A rifle company joins you at the start of round 2.
+- Moving into the marked enemy position earns 3 resources once. The bonus is optional.
+- Destroy all enemy units to win.
 
-```text
-Documents/War Pawns/Mods/WarPawns_TemplateScenario/WarPawns_TemplateScenario/manifest.json
-```
+## 3. Change one number
 
-If the folder is nested twice, the game will not find the mod correctly.
+Exit the mission. In the installed copy, open `scenarios/template_scenario.scenario` in a text editor. Find `playerId` 0 in `players` and change its `startingResources` from 15 to 30. Save the file, reopen **Workshop → Mods**, then start a **new** game on **Normal**.
 
-## 5. Check the mod in game
+You should now start with 30 resources. Easy sets your resources to 25 through a difficulty override, so it is a poor test for this edit.
 
-Launch War Pawns.
-
-Open:
-
-```text
-Mods
-```
-
-Select the template. It should show:
-
-```text
-Status: Valid
-```
-
-If it is `Invalid`, select the mod and read the validation messages. Then open [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
-
-## 6. Play the template
-
-Open:
-
-```text
-Singleplayer -> Custom Scenarios
-```
-
-Select:
-
-```text
-Template Scenario
-```
-
-Press:
-
-```text
-Play
-```
-
-The Scenario Room opens before the match starts. You can choose difficulty and turn time there. By default, turn time is unlimited.
-
-## 7. Make your first edit
-
-After the template runs successfully, continue here:
-
-```text
-docs/02_creating_your_first_scenario.md
-```
-
-Do not start from an empty file. Start from the working template and edit one small thing at a time.
-
-## Quick checklist
-
-Before asking why a mod does not work, check these three things:
-
-- Is `manifest.json` directly inside the mod folder?
-- Does the mod show `Valid` in the `Mods` screen?
-- Does the scenario use a correct built-in `map.id` or a real custom `map.path`?
+[Create your own scenario](docs/02_creating_your_first_scenario.md) · [Fix a problem](docs/TROUBLESHOOTING.md)

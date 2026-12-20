@@ -1,5 +1,7 @@
 # Trait IDs
 
+For the officer trait formerly called Air defense, use `trait_loose_formation`. [Updating existing mods](../MIGRATION_V3.md)
+
 Use quoted string IDs in `traitIds`, `traitIdsOverride`, `addTraitIds`, `removeTraitIds`, and officer progression/selection lists. Not every trait is a promotion option. Temporary effects and hex traits appear in the global catalog; use them only for their intended purpose.
 
 | traitId | Asset name | Display name | Catalog |
@@ -88,14 +90,14 @@ Use quoted string IDs in `traitIds`, `traitIdsOverride`, `addTraitIds`, `removeT
 | trait_quick_learners | QuickLearners | Quick learners | Officer promotion |
 | trait_quartermaster | Quartermaster | Quartermaster | Officer promotion |
 | trait_scavenger | ScavengerTrait | Spoils of war | Officer promotion |
-| trait_air_defense | AirDefense | Air defense | Officer promotion |
+| trait_loose_formation | LooseFormation | Loose formation | Officer promotion |
 | trait_destroyer | Destroyer | Destroyer | Unit / effect |
 | trait_assault | Assault | Assault | Unit / effect |
 | trait_submachineguns | Submachineguns | Submachine guns | Unit / effect |
 | trait_effective_defender_lite | EffectiveDefenderLite | Effective defender | Unit / effect |
 | trait_support | Support | Supported | Unit / effect |
 | trait_dreaded_lite | DreadedReputationLite | Dreaded reputation | Unit / effect |
-| trait_armor_cooperation | ArmorCooperation | Armor cooperation | Unit / effect |
+| trait_armor_cooperation | ArmorCooperationAttack | Armor cooperation | Unit / effect |
 | trait_effective_against_vehicles_lite | EffectiveAgainstVehiclesLite | Effective against vehicles | Unit / effect |
 | trait_movement_disruption_debuff_lite | MovementDisruptionDebuffLiteTrait | Movement disruption | Unit / effect |
 | trait_support_vehicle | SupportVehicle | Supported | Unit / effect |

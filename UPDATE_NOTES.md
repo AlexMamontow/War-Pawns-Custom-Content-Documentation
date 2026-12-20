@@ -1,5 +1,12 @@
 # Update notes
 
+## 2026-12-20 — Workshop guides and content IDs
+
+- [Update an existing mod](docs/MIGRATION_V3.md) for Loose formation. Armor cooperation keeps its ID. Updated the trait and action catalogs in Markdown and CSV.
+- Updated menu paths and added a [first test](START_HERE.md) with an expected result on Normal.
+- Clarified the optional reward and officer loss in both templates. Mission logic and format versions are unchanged.
+- The legacy Word guide is kept in [the archive](docs/archive/) only.
+
 ## 2026-12-17 — scenario format v3
 
 - Migrated the standalone and two-mission campaign templates to v3 and aligned their HQs on the updated Ardennes map.

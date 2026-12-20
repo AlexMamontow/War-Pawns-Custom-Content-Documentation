@@ -50,7 +50,7 @@
     },
     {
       "key": "template_standalone.popup.intro.body",
-      "path": "Secure the enemy position and destroy all hostile units."
+      "path": "Destroy all enemy units and keep your officer alive. Move a unit into the marked position to earn 3 extra resources."
     },
     {
       "key": "template_standalone.popup.zone.title",
@@ -58,7 +58,7 @@
     },
     {
       "key": "template_standalone.popup.zone.body",
-      "path": "Your unit entered the target zone. Additional resources received."
+      "path": "You secured the marked position and gained 3 resources."
     },
     {
       "key": "template_standalone.popup.reinforcements.title",
@@ -82,7 +82,7 @@
     },
     {
       "key": "template_standalone.popup.lose.body",
-      "path": "Your force has been destroyed."
+      "path": "Your officer has been killed."
     },
     {
       "key": "template_standalone.difficulty.easy",
@@ -98,7 +98,7 @@
     },
     {
       "key": "template_standalone.objective.reinforcements",
-      "path": "Secure the marked enemy position for extra resources."
+      "path": "Optional: Enter the marked position for 3 extra resources."
     }
   ],
   "audio": []

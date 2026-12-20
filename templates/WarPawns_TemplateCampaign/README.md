@@ -18,12 +18,12 @@ The final path must be:
 Documents/War Pawns/Mods/WarPawns_TemplateCampaign/manifest.json
 ```
 
-Launch War Pawns, open `Mods`, and check that the template is `Valid`.
+Launch War Pawns, open `Workshop → Mods`, and check that the template is `Valid`.
 
 Then open:
 
 ```text
-Singleplayer -> Custom Campaigns
+Workshop → Campaigns
 ```
 
 ## Files

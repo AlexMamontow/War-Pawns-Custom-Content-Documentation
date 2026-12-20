@@ -22,7 +22,7 @@ Root progression block:
 ```
 
 
-Choose promotion traits for the local player:
+To offer a choice of three traits, add this property at the scenario root. The last option grants +2 Power when defending against artillery. The player chooses a trait when promoted.
 
 ```json
 {
@@ -31,7 +31,8 @@ Choose promotion traits for the local player:
       "playerId": 0,
       "availableTraitIds": [
         "trait_offensive_doctrine",
-        "trait_shooting_instructor"
+        "trait_shooting_instructor",
+        "trait_loose_formation"
       ]
     }
   ]

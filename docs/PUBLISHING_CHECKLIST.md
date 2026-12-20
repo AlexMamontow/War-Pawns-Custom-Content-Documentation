@@ -10,7 +10,7 @@ Before publishing or updating a mod on Steam Workshop, check this list.
 - `contentType` is correct: `Scenario` or `Campaign`.
 - `entry` points to an existing `.scenario` or `.campaign` file.
 - The scenario uses a valid built-in `map.id` or a real custom `map.path`.
-- The scenario can be launched from `Singleplayer -> Custom Scenarios` or from its campaign.
+- The scenario can be launched from `Workshop → Scenarios` or from its campaign.
 - The mission does not instantly complete unless this is intentional.
 - Temporary testing win conditions were removed.
 

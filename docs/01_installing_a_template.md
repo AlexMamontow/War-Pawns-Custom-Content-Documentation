@@ -63,7 +63,7 @@ Documents/War Pawns/Mods/WarPawns_TemplateCampaign/scenarios/mission_02.scenario
 Open War Pawns and go to:
 
 ```text
-Mods
+Workshop → Mods
 ```
 
 A correctly installed template should appear there and show `Valid`.
@@ -71,13 +71,13 @@ A correctly installed template should appear there and show `Valid`.
 Then open:
 
 ```text
-Singleplayer -> Custom Scenarios
+Workshop → Scenarios
 ```
 
 or:
 
 ```text
-Singleplayer -> Custom Campaigns
+Workshop → Campaigns
 ```
 
 ## Common install mistake

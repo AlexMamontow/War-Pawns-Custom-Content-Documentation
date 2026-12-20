@@ -18,6 +18,13 @@ to:
 Documents/War Pawns/Mods/MyFirstCampaign
 ```
 
+Before opening your copy in the game, make two literal replacements in the copied folder.
+
+1. In all `.json`, `.campaign` and `.scenario` files, replace `template_campaign_mod` with `my_campaign_mod`. This covers the campaign ID, both mission IDs and the unlock requirement.
+2. In `localization/en.json`, the `.campaign` file and both `.scenario` files, replace `template_campaign.` with `my_campaign.` to rename the text keys. **Skip the manifest for this step** so its file path stays intact.
+
+Set your author name, edit the visible titles in `localization/en.json` and leave `workshopId` empty for a new item.
+
 ## 2. Understand the files
 
 ```text
@@ -53,13 +60,13 @@ A minimal campaign has a list of scenarios:
 ```json
 "scenarios": [
   {
-    "scenarioId": "my_campaign.mission_01",
+    "scenarioId": "my_campaign_mod.mission_01",
     "path": "scenarios/mission_01.scenario"
   },
   {
-    "scenarioId": "my_campaign.mission_02",
+    "scenarioId": "my_campaign_mod.mission_02",
     "path": "scenarios/mission_02.scenario",
-    "requiredScenarioIds": ["my_campaign.mission_01"]
+    "requiredScenarioIds": ["my_campaign_mod.mission_01"]
   }
 ]
 ```
@@ -74,18 +81,20 @@ This means:
 If the campaign file says:
 
 ```json
-"scenarioId": "my_campaign.mission_01"
+"scenarioId": "my_campaign_mod.mission_01"
 ```
 
 then `scenarios/mission_01.scenario` must also contain:
 
 ```json
-"scenarioId": "my_campaign.mission_01"
+"scenarioId": "my_campaign_mod.mission_01"
 ```
 
 If these do not match, the campaign can become invalid or the mission will not launch.
 
 ## 6. Testing campaign unlocks
+
+Check **Workshop → Mods**, then open **Workshop → Campaigns**. With a fresh campaign ID, only the first mission should be available. Win it and check that the second mission unlocks.
 
 For testing, you can temporarily make mission 1 complete immediately or after round 1.
 

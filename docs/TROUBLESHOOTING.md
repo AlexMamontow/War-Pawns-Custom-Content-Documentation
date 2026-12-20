@@ -26,7 +26,7 @@ Also check:
 
 ## My mod is Invalid
 
-Open `Mods`, select your mod, and read the validation messages.
+Open `Workshop → Mods`, select your mod, and read the validation messages.
 
 Common causes:
 
