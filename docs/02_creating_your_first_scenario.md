@@ -41,6 +41,8 @@ In `scenarios/template_scenario.scenario`, find `initialUnits`. Keep both office
 
 This places engineers on your second deployment hex. Move them off it before round 2 if you want the rifle company to arrive there. Adding a starting unit does not unlock recruitment. To recruit engineers too, add `"unit_usa_engineers"` to player 0’s `availableUnitDataIds` in `initialRecruitableUnitsOverride`.
 
+To start the engineers at veterancy level 1, change `experience` to `10`. Levels 2 and 3 start at 25 and 45 XP respectively. The game applies the unit-specific bonuses automatically. See [experience and veterancy](MODDING.md#experience-and-veterancy).
+
 ## 4. Find the rule you want to change
 
 | In the scenario file | What it controls |

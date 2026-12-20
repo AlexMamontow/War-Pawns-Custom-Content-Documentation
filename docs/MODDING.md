@@ -53,6 +53,29 @@ This numeric (floating-point) scenario rule sets the base personnel-loss paramet
 
 These are the built-in game profiles, not a documented validation range. Scenario authors specify a numeric value directly rather than a profile ID. Custom values outside these presets should be tested in-game; their accepted range is not established here. Avoid `0.0` for normal combat, as it may result in no personnel damage. Set the field explicitly in every scenario.
 
+## Experience and veterancy
+
+Set `experience` to a nonnegative integer on an `initialUnits` entry or a unit in `spawn_units`. This is the unit's starting accumulated XP. The game automatically determines its veterancy and applies the configured bonuses when the unit spawns.
+
+| Veterancy level | Minimum XP | XP range |
+| --- | ---: | --- |
+| 0 | 0 | 0–9 |
+| 1 | 10 | 10–24 |
+| 2 | 25 | 25–44 |
+| 3 | 45 | 45+ |
+
+Bonuses are unit-specific and can increase Power, Movement or Recon. Level 3 is the highest veterancy level.
+
+For an existing unit, use `update_units` with `experienceToAdd` in a selector patch. This grants base XP rather than setting total XP. Applicable officer XP effects multiply the award, which is rounded up to an integer. Every newly crossed level applies its bonus. For an exact starting XP value, prefer `experience` at spawn.
+
+Example inner payload granting base 10 XP to player 0's German machine gunners:
+
+```json
+{"targets":{"ownerPlayerIds":[0],"unitDataIds":["unit_ger_machinegunner"]},"patch":{"experienceToAdd":10}}
+```
+
+`expValue` is different: it is the unit's base reward value used to calculate combat XP, not its accumulated XP. In `spawn_units`, use `overrideExpValue: true` to override that reward value. See [command payloads](reference/PAYLOADS.md).
+
 ## Graph and advanced tools
 
 See the [complete scenario scripting reference](reference/SCENARIO_REFERENCE.md) for every supported trigger, condition and action, and the [payload reference](reference/PAYLOADS.md) for all command payloads. Use the [recipes](recipes/) for difficulty variations, patrols, detection, tracked reinforcements, casualty baselines, dynamic objectives, supply drops, rescue/transfer, camera and officer progression. Separate journal visibility from win/lose logic.

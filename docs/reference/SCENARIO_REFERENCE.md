@@ -17,6 +17,8 @@ This reference describes the current JSON scenario graph. Start with [the templa
 
 Set `rules.defaultPersonnelLoss` to `0.3` for standard gameplay. See [personnel loss profiles and custom values](../MODDING.md#personnel-loss-rulesdefaultpersonnelloss).
 
+Starting and scripted-spawn units support `experience`; existing units can gain XP via `update_units` with `experienceToAdd`. See [experience and veterancy](../MODDING.md#experience-and-veterancy) for thresholds and bonus behavior.
+
 ## Triggers
 
 | Trigger | When evaluated |

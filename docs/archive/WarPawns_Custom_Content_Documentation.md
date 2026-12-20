@@ -265,7 +265,7 @@ Full lists are in [Scenario reference](../reference/SCENARIO_REFERENCE.md).
 
 | commandId | Description |
 | --- | --- |
-| promote_player_officer | Promote officer through payload. |
+| promote_player_officer | See the [current promotion recipe](../recipes/officer_progression.md) for single- and multi-rank promotion. |
 | update_recruitable_units | Replace available recruitable units. |
 | spawn_units | Spawn units; occupied spawn hex falls back to nearest available map hex. |
 | update_units | Patch explicit units or selector-selected units. |

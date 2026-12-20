@@ -22,7 +22,7 @@ Root progression block:
 ```
 
 
-To offer a choice of three traits, add this property at the scenario root. The last option grants +2 Power when defending against artillery. The player chooses a trait when promoted.
+To offer a choice of three traits, add this property at the scenario root. The player chooses one trait per rank gained.
 
 ```json
 {
@@ -40,7 +40,25 @@ To offer a choice of three traits, add this property at the scenario root. The l
 ```
 
 
-Promotion with choice and saving:
+## Promotion with trait selection
+
+`promote_player_officer` supports both single-rank and multi-rank promotions in one command. The number of selections is the target rank minus the officer's current rank. Existing traits are preserved; already owned and newly selected traits cannot be selected again. The player's available promotion pool (including any scenario override) is used. Ensure it contains enough distinct unowned traits for every rank gained; otherwise the promotion is cancelled.
+
+Queued narrative popups finish before the promotion UI opens. Place narrative actions before the promotion action to introduce the mission first. The final rank and selected traits are applied together after all selections. An equal or lower target rank does not grant a trait. For rank changes without selection use `set_officer_rank`; for scripted trait rewards use `modify_unit_traits`.
+
+Single-rank promotion (omit `targetRank` to advance one rank):
+
+```json
+{"type":"SendCommand","commandId":"promote_player_officer","payload":"{\"unitId\":0,\"save\":true}"}
+```
+
+Multi-rank promotion from Sergeant (0) to Captain (2): the player selects a Lieutenant trait and then a Captain trait. Set the player's initial `officer.rank` to 0 for this example.
+
+```json
+{"type":"SendCommand","commandId":"promote_player_officer","payload":"{\"unitId\":0,\"targetRank\":2,\"save\":true}"}
+```
+
+Explicit target rank example (from Captain to Major this grants one trait; from Lieutenant to Major it grants two):
 
 ```json
 {

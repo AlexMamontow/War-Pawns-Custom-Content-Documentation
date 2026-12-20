@@ -19,13 +19,13 @@ Root: `units` array; optional unique `groupId` to track that batch's runtime IDs
 | ownerPlayerId | Existing player. |
 | unitDataId | Global unit ID. |
 | position | Cube coordinates. |
-| experience | Starting XP. |
+| experience | Starting XP; all achieved veterancy bonuses are applied automatically at spawn. |
 | personnel | Fraction (0–1); omitted/nonpositive value defaults to full for this spawn command. |
 | resourcesCost | Cost, normally 0 for scenario reinforcements. |
 | displayOrdinal / displayNameKey | Optional numeric ordinal or localized name. |
 | overrideTraits / traitIds | Replace default traits with the supplied list when true. |
 | overrideActions / actionIds | Replace default actions with supplied list when true. |
-| overrideExpValue / expValue | Override experience reward value when true. |
+| overrideExpValue / expValue | Override the unit’s base combat XP reward value when `overrideExpValue` is true; this is not its accumulated XP. |
 
 A scenario spawn uses the requested free passable hex; if unavailable, it searches the nearest free passable map hex for that unit type, regardless of ownership. Exact valid slots are reserved first so units cannot displace another unit's valid spawn slot. It does not change normal recruitment rules. Tracked groups are atomic: if all requested units cannot be prepared, the entire group is not spawned. Check registration before using group conditions. A groupId records the first successful batch only; do not reuse it to track a later wave.
 
@@ -41,8 +41,7 @@ Two shapes: selector mode `{"targets":{...},"patch":{...}}`; explicit mode `{"un
 | nationId / unitDataId | Change global nation or unit type ID. |
 | type | Numeric UnitType bit flag; prefer leaving unchanged. |
 | position | Reposition unit. |
-| veteranLevel | Set veteran level. |
-| experienceToAdd | Selector patch only; nonnegative XP increment. |
+| experienceToAdd | Selector patch only; positive base XP award, modified by applicable officer XP effects and rounded up. Zero has no effect. Crossed veterancy bonuses are applied automatically. |
 | personnel / personnelDelta | Set or add fractional personnel; clampPersonnel defaults true. |
 | power / movement / recon | Set integer statistic. |
 | powerDelta / movementDelta / reconDelta | Selector patch only; add to statistics. |
@@ -50,6 +49,8 @@ Two shapes: selector mode `{"targets":{...},"patch":{...}}`; explicit mode `{"un
 | addTraitIds / removeTraitIds | Add or remove string trait IDs. |
 | overrideActions / actionIds | Replace action list. |
 | displayOrdinal / displayNameKey | Change display ordinal or localization key. |
+
+See [experience and veterancy](../MODDING.md#experience-and-veterancy) for XP thresholds and examples.
 
 Omit fields you do not need. Example:
 `{"targets":{"ownerPlayerIds":[2],"unitDataIds":["unit_usa_supply_truck_heavy"]},"patch":{"ownerPlayerId":0}}`.
@@ -74,7 +75,7 @@ Root `players` array of `playerId`, `allowAll`, `unitDataIds` (strings). With al
 
 ## Officer commands
 
-- `promote_player_officer`: optional `unitId`, numeric `targetRank` (or omit for ordinary next rank), `save` (default true). Uses the promotion UI and the officer's available promotion traits.
+- `promote_player_officer`: optional `unitId`, numeric `targetRank` (or omit for ordinary next rank), `save` (default true). Runs one sequential trait selection per rank gained, after queued narrative popups finish. Existing and newly selected traits are excluded from subsequent choices. Equal or lower target ranks do not promote; insufficient eligible traits cancel the promotion. See [officer progression examples](../recipes/officer_progression.md).
 - `set_officer_rank`: `playerId` or `unitId` (default local officer), numeric `targetRank`. Sets rank without the promotion selection UI.
 - `demote_officer`: `playerId` or `unitId`, optional numeric `targetRank` (defaults one rank lower), `removeTrait` (default true), optional `traitId` to remove a particular trait; otherwise removes last acquired trait. Cannot demote below valid rank range.
 
