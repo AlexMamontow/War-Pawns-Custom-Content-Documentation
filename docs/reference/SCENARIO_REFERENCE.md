@@ -43,6 +43,7 @@ A trigger is an evaluation event, not proof that the particular unit/zone in a c
 | AlwaysTrue | Always true. |
 | FlagTrue / FlagFalse | `key`: persistent scenario flag present / absent. |
 | IntAtLeast | `key`, `intValue`: saved counter ≥ value. |
+| IntDifferenceAtLeast | `key`, `otherKey`, `intValue`: first saved counter minus second saved counter ≥ value. Missing counters read as zero. |
 | TeamControlsZones | `teamId`, `zones` OR `zoneId`: all fixed zones or the named dynamic hex are controlled by the team. -1 means any non-neutral owner. No selected dynamic zone = false. |
 | UnitsDead | `unitIds`: all listed runtime units dead. |
 | AnyUnitMatches / NoUnitsMatch | `targets`: at least one / no matching units. |
@@ -117,6 +118,8 @@ Define entries inside `graph.mainObjective.conditionalObjectives`:
 ```
 
 All show conditions must be true. A nonempty hide list hides the objective when all its conditions are true. Empty show list means always visible, empty hide list means no hiding condition. These are journal entries only; actual victory is defined separately in winConditionGroups. An objective may reappear if its conditions change, unless a persistent completion flag prevents it.
+
+Use `{counter:evacuated}` in the localized objective text to display the current value of the `evacuated` counter. Missing counters display zero. The journal refreshes as scenario counters change during command processing. This is display text, not a victory condition. See [evacuation mission](../recipes/evacuation_mission.md).
 
 ## Unit target selector
 

@@ -42,13 +42,15 @@ Two shapes: selector mode `{"targets":{...},"patch":{...}}`; explicit mode `{"un
 | type | Numeric UnitType bit flag; prefer leaving unchanged. |
 | position | Reposition unit. |
 | experienceToAdd | Selector patch only; positive base XP award, modified by applicable officer XP effects and rounded up. Zero has no effect. Crossed veterancy bonuses are applied automatically. |
-| personnel / personnelDelta | Set or add fractional personnel; clampPersonnel defaults true. |
+| personnel / personnelDelta | Set or add fractional personnel; clampPersonnel defaults true. Setting personnel to 0 removes a living unit from play and counts as its death, including for tracked group survival checks. |
 | power / movement / recon | Set integer statistic. |
 | powerDelta / movementDelta / reconDelta | Selector patch only; add to statistics. |
 | overrideTraits / traitIds | Replace full trait list. |
 | addTraitIds / removeTraitIds | Add or remove string trait IDs. |
 | overrideActions / actionIds | Replace action list. |
 | displayOrdinal / displayNameKey | Change display ordinal or localization key. |
+
+For scripted evacuation, increment an evacuation counter before removing the unit; distinguish evacuation from combat casualties using `IntDifferenceAtLeast`. See [evacuation mission](../recipes/evacuation_mission.md).
 
 See [experience and veterancy](../MODDING.md#experience-and-veterancy) for XP thresholds and examples.
 

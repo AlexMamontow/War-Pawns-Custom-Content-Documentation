@@ -13,6 +13,7 @@ Copy examples into the corresponding action, trigger, condition or root section 
 - [AI modes and difficulties](ai_and_difficulty.md)
 - [Enemy detection and clearances](enemy_detection.md)
 - [Tracked spawn groups and casualty counters](tracked_groups_and_counters.md)
+- [Evacuation mission](evacuation_mission.md)
 - [Random zone control and supply-drop effect](random_zone_control.md)
 - [Rescue and transfer units](transfer_units.md)
 - [Officer progression](officer_progression.md)

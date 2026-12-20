@@ -55,3 +55,18 @@ Only 20% of baseline may remain:
   }
 }
 ```
+
+## Distinguish removal from combat casualties
+
+A unit removed by `update_units` with `personnel: 0` is counted as dead. If `totalDead` counts all dead members of the same tracked population and `evacuated` counts successful scripted removals, the following condition becomes true at three combat losses. Count each unit only once and increment `evacuated` before removal.
+
+```json
+{
+  "type": "IntDifferenceAtLeast",
+  "key": "totalDead",
+  "otherKey": "evacuated",
+  "intValue": 3
+}
+```
+
+See [evacuation mission](evacuation_mission.md) for the complete pattern.

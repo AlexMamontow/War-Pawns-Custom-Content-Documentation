@@ -6,6 +6,12 @@ Open **Workshop → Mods → Open folder** to find the editable files. Edit your
 
 Reopen **Workshop → Mods** and select your mod. Review any warnings and fix validation errors. Then launch a new game from **Workshop → Scenarios** or **Workshop → Campaigns**. These lists include local and subscribed content. Check the [publishing checklist](PUBLISHING_CHECKLIST.md) before sharing.
 
+## Preview and visibility
+
+`manifest.preview` is a path relative to the mod root. The same image is used for the in-game mod preview and uploaded as the Steam Workshop item preview. Popup thumbnails are separate images referenced by popup pages.
+
+The game sets Workshop visibility to Private on both publication and update. After each successful upload, open the item in Steam Workshop and set the desired visibility before sharing it.
+
 ## Publish a new item
 
 1. Give the mod unique IDs. Check its title, author, description and preview.

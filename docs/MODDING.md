@@ -78,11 +78,11 @@ Example inner payload granting base 10 XP to player 0's German machine gunners:
 
 ## Graph and advanced tools
 
-See the [complete scenario scripting reference](reference/SCENARIO_REFERENCE.md) for every supported trigger, condition and action, and the [payload reference](reference/PAYLOADS.md) for all command payloads. Use the [recipes](recipes/) for difficulty variations, patrols, detection, tracked reinforcements, casualty baselines, dynamic objectives, supply drops, rescue/transfer, camera and officer progression. Separate journal visibility from win/lose logic.
+See the [complete scenario scripting reference](reference/SCENARIO_REFERENCE.md) for every supported trigger, condition and action, and the [payload reference](reference/PAYLOADS.md) for all command payloads. Use the [recipes](recipes/) for difficulty variations, patrols, detection, tracked reinforcements, casualty baselines, dynamic objectives, supply drops, rescue/transfer, camera and officer progression, including [evacuation missions](recipes/evacuation_mission.md). Separate journal visibility from win/lose logic.
 
 ## Localization
 
-Manifest localization is an array, e.g. [{"language":"en","path":"localization/en.json"}]. Localization file contains texts and audio arrays of key/path pairs. Text paths are visible text, while audio paths point at mod-relative audio files. Keep keys unique to your mod to avoid conflicts. Popup thumbnails and preview files are mod-relative paths. For a popup's camera use focusType and focusHex/focusUnitId/focusUnitDataId. See template localization and [troubleshooting](TROUBLESHOOTING.md).
+Manifest localization is an array, e.g. [{"language":"en","path":"localization/en.json"}]. Localization file contains texts and audio arrays of key/path pairs. Text paths are visible text, while audio paths point at mod-relative audio files. Keep keys unique to your mod to avoid conflicts. Popup thumbnails and preview files are mod-relative paths. `manifest.preview` also supplies the Steam Workshop item preview; popup thumbnails are independent. For a popup's camera use focusType and focusHex/focusUnitId/focusUnitDataId. See template localization and [troubleshooting](TROUBLESHOOTING.md).
 
 ## Campaigns
 
