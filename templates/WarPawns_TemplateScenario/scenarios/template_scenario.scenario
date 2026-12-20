@@ -11,7 +11,7 @@
     "roundLimit": -1,
     "resourcesPerImportantTilePerRound": 0,
     "passiveResourcesPerRound": 0,
-    "defaultPersonnelLoss": 0.0
+    "defaultPersonnelLoss": 0.3
   },
   "localPlayerId": 0,
   "playerOfficerUnitId": 0,

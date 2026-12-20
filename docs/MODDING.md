@@ -39,6 +39,20 @@ A player may customize its unit pool with overrideUnitPool and unitPool, and spe
 
 See [IDs](06_using_ids.md), [enums](reference/ENUMS.md), [map guide](05_using_maps.md), and the [scenario template](../templates/WarPawns_TemplateScenario/scenarios/template_scenario.scenario).
 
+## Personnel loss (`rules.defaultPersonnelLoss`)
+
+This numeric (floating-point) scenario rule sets the base personnel-loss parameter used for combat. Use `0.3` for standard gameplay, as in the supplied scenario and campaign templates.
+
+| In-game profile | Value |
+| --- | ---: |
+| Lowest | `0.2` |
+| Low (standard) | `0.3` |
+| Medium | `0.4` |
+| High | `0.5` |
+| Highest | `0.6` |
+
+These are the built-in game profiles, not a documented validation range. Scenario authors specify a numeric value directly rather than a profile ID. Custom values outside these presets should be tested in-game; their accepted range is not established here. Avoid `0.0` for normal combat, as it may result in no personnel damage. Set the field explicitly in every scenario.
+
 ## Graph and advanced tools
 
 See the [complete scenario scripting reference](reference/SCENARIO_REFERENCE.md) for every supported trigger, condition and action, and the [payload reference](reference/PAYLOADS.md) for all command payloads. Use the [recipes](recipes/) for difficulty variations, patrols, detection, tracked reinforcements, casualty baselines, dynamic objectives, supply drops, rescue/transfer, camera and officer progression. Separate journal visibility from win/lose logic.

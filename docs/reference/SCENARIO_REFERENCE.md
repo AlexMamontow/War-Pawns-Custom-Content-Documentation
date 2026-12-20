@@ -13,6 +13,10 @@ This reference describes the current JSON scenario graph. Start with [the templa
 - End a win with `{"type":"EndMission","payload":"win"}`; use `"lose"` for a loss. The win payload is needed to record progression/unlock the following campaign mission.
 - Runtime unit IDs are numeric and depend on spawn order. Prefer target selectors or tracked spawn groups over guessed IDs. Initial unit 0 is commonly the local officer; set `playerOfficerUnitId` to the correct ID.
 
+## Combat rules
+
+Set `rules.defaultPersonnelLoss` to `0.3` for standard gameplay. See [personnel loss profiles and custom values](../MODDING.md#personnel-loss-rulesdefaultpersonnelloss).
+
 ## Triggers
 
 | Trigger | When evaluated |
